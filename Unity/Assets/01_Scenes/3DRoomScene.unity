@@ -8720,6 +8720,10 @@ MonoBehaviour:
     - {x: 0, y: 0, z: 0}
     - {x: 0, y: 0, z: 0.45}
     - {x: 0, y: 0, z: 0.45}
+    placementSurfacePaths:
+    - kitchenIsland/kitchenIsland_body
+    - desk/desk_body
+    - bedsideTable
   - target: {fileID: 1520578635}
     keepVisible: []
     furnitureId: 1
@@ -9240,6 +9244,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1366827142}
   - component: {fileID: 1366827143}
+  - component: {fileID: 1366827144}
   m_Layer: 0
   m_Name: OntologySpawnManager
   m_TagString: Untagged
@@ -9277,6 +9282,18 @@ MonoBehaviour:
   overlapRadius: 0.3
   furnitureParent: {fileID: 600744747}
   maxTries: 20
+--- !u!114 &1366827144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1366827141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 873c33d1a812aa74e821a06644daea3c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RoomDataManager
 --- !u!1 &1381463421
 GameObject:
   m_ObjectHideFlags: 0

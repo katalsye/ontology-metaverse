@@ -30,7 +30,7 @@ import duckdb
 import firebase_admin
 from firebase_admin import firestore, messaging, storage
 from rdflib import Graph, Namespace, URIRef, Literal, RDF
-from triple_validator import validate_required_properties, deduplicate_quests
+from triple_validator import validate_required_properties, deduplicate_quests, quest_identity
 
 logger = logging.getLogger(__name__)
 
@@ -485,6 +485,53 @@ def _clear_existing_room_objects(g: Graph, user_uri: URIRef) -> int:
     return removed_count
 
 
+def _merge_quest_documents(existing: list[dict], incoming: list[dict]):
+    """Preserve array indices and client fields; completion only moves forward."""
+    def key(q):
+        return quest_identity(q.get("questType"), q.get("title"),
+                              q.get("targetEntityUri"), q.get("targetValue"))
+
+    merged = [dict(q) for q in existing]
+    indices = {}
+    for i, q in enumerate(merged):
+        indices.setdefault(key(q), []).append(i)
+    new_titles, completed_titles = [], []
+    for q in incoming:
+        matches = indices.get(key(q), [])
+        if not matches:
+            indices[key(q)] = [len(merged)]
+            merged.append(dict(q))
+            if not q["isCompleted"]:
+                new_titles.append(q["title"])
+            continue
+        # Legacy duplicate rows retain their positions and client-owned fields.
+        for i in matches:
+            old = merged[i]
+            done = bool(old.get("isCompleted")) or q["isCompleted"]
+            if q["isCompleted"] and not old.get("isCompleted"):
+                completed_titles.append(q["title"])
+            merged[i] = {**old, **q, "isCompleted": done,
+                         "createdAt": old.get("createdAt") or q["createdAt"],
+                         "completedAt": old.get("completedAt") or q["completedAt"]}
+    return merged, new_titles, list(dict.fromkeys(completed_titles))
+
+
+def _persist_quests(db, uid: str, payload: list[dict]):
+    """Re-read the quest array on transaction retries to preserve client updates."""
+    ref = db.collection("quests").document(uid)
+
+    @firestore.transactional
+    def save(transaction):
+        snapshot = ref.get(transaction=transaction)
+        existing = (snapshot.to_dict() or {}).get("quests", [])
+        merged, new_titles, completed_titles = _merge_quest_documents(existing, payload)
+        if merged != existing:
+            transaction.set(ref, {"quests": merged}, merge=True)
+        return new_titles, completed_titles
+
+    return save(db.transaction())
+
+
 def _save_results_to_firestore(
     db: firestore.Client,
     uid: str,
@@ -494,12 +541,16 @@ def _save_results_to_firestore(
     """추론 결과를 Firestore에 저장. 새로 생성된 퀘스트 title 목록 반환."""
     user_uri = URIRef(f"http://7team.dev/ontology#user_{uid}")
 
-    # quests — 이번 배치에서 새로 생성된 것만 저장
+    # Reconcile surviving graph quests, including completion-only updates.
+    # new_triples can still contain nodes removed by deduplication.
     new_quest_titles: list[str] = []
-    new_quest_nodes = _collect_new_quests(g, new_triples)
-    if new_quest_nodes:
+    completed_titles: list[str] = []
+    quest_nodes = list(g.objects(user_uri, PROD.receivesQuest))
+    if quest_nodes:
         quests_payload = []
-        for quest in new_quest_nodes:
+        for quest in quest_nodes:
+            if (quest, RDF.type, PROD.Quest) not in g:
+                continue
             title    = g.value(quest, PROD.title)
             q_type   = g.value(quest, PROD.questType)
             is_done  = g.value(quest, PROD.isCompleted)
@@ -522,30 +573,23 @@ def _save_results_to_firestore(
                 "targetValue":     str(g.value(quest, PROD.targetValue)) if g.value(quest, PROD.targetValue) else "",
                 "completedAt":     str(g.value(quest, PROD.completedAt)) if g.value(quest, PROD.completedAt) else "",
             })
-            if not is_done_bool:  # 완료된 퀘스트는 FCM 알림 제외
-                new_quest_titles.append(title_str)
         # 빈 title은 Firestore에 저장하지 않음 (그래프 정리 누락 시 이중 방어)
         quests_payload = [q for q in quests_payload if q.get("title", "").strip()]
-        if not quests_payload:
-            logger.info("No valid quests to save for uid=%s (all filtered)", uid)
-            return new_quest_titles
-        db.collection("quests").document(uid).set(
-            {"quests": quests_payload}, merge=True
-        )
-        logger.info("Saved %d new quests for uid=%s", len(quests_payload), uid)
+        if quests_payload:
+            quests_payload.sort(key=lambda q: quest_identity(
+                q["questType"], q["title"], q["targetEntityUri"], q["targetValue"]))
+            new_quest_titles, completed_titles = _persist_quests(db, uid, quests_payload)
+            logger.info("Reconciled %d graph quests for uid=%s", len(quests_payload), uid)
 
-    # complete_* 규칙이 이번 사이클에 isCompleted=True를 추가한 퀘스트 → 방 주인에게 FCM
-    _completed_nodes = [s for s, p, o in new_triples if p == PROD.isCompleted and str(o).lower() == "true"]
-    if _completed_nodes:
-        _completed_titles = [str(g.value(q, PROD.title)) for q in _completed_nodes if g.value(q, PROD.title)]
-        if _completed_titles:
-            try:
-                from fcm_sender import send_quest_completed_notification
-                sent = send_quest_completed_notification(db, messaging, uid, _completed_titles)
-                if sent > 0:
-                    logger.info("FCM quest_completed: %d msgs for uid=%s", sent, uid)
-            except Exception as exc:
-                logger.warning("FCM quest_completed 전송 실패 (무시): %s", exc)
+    # Notify only committed false -> true document transitions, outside retries.
+    if completed_titles:
+        try:
+            from fcm_sender import send_quest_completed_notification
+            sent = send_quest_completed_notification(db, messaging, uid, completed_titles)
+            if sent > 0:
+                logger.info("FCM quest_completed: %d msgs for uid=%s", sent, uid)
+        except Exception as exc:
+            logger.warning("FCM quest_completed 전송 실패 (무시): %s", exc)
 
     # room_objects — 그래프에서 직접 순회 (new_triples blank node ID 불일치 버그 수정)
     # hasRoomObject로 연결됐어도 실제 prod:RoomObject 노드만 저장한다.

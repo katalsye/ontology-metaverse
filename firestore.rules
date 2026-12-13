@@ -75,6 +75,17 @@ service cloud.firestore {
       allow write: if isOwner(uid);
     }
 
+    // Room customization documents: only the owner can read or change these.
+    match /room_skins/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+    match /room_shop_items/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+    match /room_custom_positions/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
     // ───────────────────────────────────────
     // room_snapshots/{uid}/snapshots/{date} — 방 스냅샷
     // 본인: 읽기/쓰기

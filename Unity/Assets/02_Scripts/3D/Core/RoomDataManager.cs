@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,24 +7,40 @@ public class RoomDataManager : MonoBehaviour
     public static RoomDataManager Instance { get; private set; }
 
     public RoomData CurrentRoom { get; private set; } = new RoomData();
+    private RoomObjectManager _roomObjectManager;
+    private readonly Dictionary<string, RoomCustomPosition> _positions = new();
+    private readonly HashSet<string> _renderedTypes = new();
+    private List<RoomObject> _lastObjects = new();
 
     void Awake()
     {
         Instance = this;
     }
 
-    void Start()
+    IEnumerator Start()
     {
-        FetchFromFirestore();
+        // Visiting another user's room must never fall back to this user's data.
+        if (RoomModeManager.CurrentMode == RoomMode.VisitRoom) yield break;
+        while (RoomObjectManager.Instance == null || !RoomObjectManager.Instance.IsReadyForRoomListener)
+            yield return null;
 
-        if (RoomObjectManager.Instance != null)
-            RoomObjectManager.Instance.OnInferredObjectsAdded += HandleInferredObjectsAdded;
+        _roomObjectManager = RoomObjectManager.Instance;
+        _roomObjectManager.OnRoomObjectsChanged += ApplyRoomObjects;
+        _roomObjectManager.OnInferredObjectsAdded += HandleInferredObjectsAdded;
+        // Subscribe before starting: the initial snapshot restores existing objects too.
+        _roomObjectManager.StartRoomListener();
+        LoadCustomPositions();
     }
 
     void OnDestroy()
     {
-        if (RoomObjectManager.Instance != null)
-            RoomObjectManager.Instance.OnInferredObjectsAdded -= HandleInferredObjectsAdded;
+        if (_roomObjectManager != null)
+        {
+            _roomObjectManager.OnRoomObjectsChanged -= ApplyRoomObjects;
+            _roomObjectManager.OnInferredObjectsAdded -= HandleInferredObjectsAdded;
+            _roomObjectManager.StopRoomListener();
+        }
+        if (Instance == this) Instance = null;
     }
 
     public void Load(RoomData data)
@@ -37,31 +54,85 @@ public class RoomDataManager : MonoBehaviour
         RoomObjectManager.Instance.GetRoomObjects(
             objects =>
             {
-                RoomObjectManager.Instance.GetCustomPositions(
-                    positions =>
-                    {
-                        var positionMap = new Dictionary<string, RoomCustomPosition>();
-                        foreach (var p in positions)
-                            if (!string.IsNullOrEmpty(p.ObjectId))
-                                positionMap[p.ObjectId] = p;
-
-                        var data = new RoomData();
-                        foreach (var obj in objects)
-                            data.furnitures.Add(ToFurnitureItemData(obj, positionMap));
-                        Load(data);
-                    },
-                    err =>
-                    {
-                        Debug.LogWarning("[RoomDataManager] 커스텀 위치 로드 실패: " + err);
-                        var data = new RoomData();
-                        foreach (var obj in objects)
-                            data.furnitures.Add(ToFurnitureItemData(obj, null));
-                        Load(data);
-                    }
-                );
+                if (this == null) return;
+                ApplyRoomObjects(objects);
+                LoadCustomPositions();
             },
             err => Debug.LogWarning("[RoomDataManager] Firestore 로드 실패: " + err)
         );
+    }
+
+    private void LoadCustomPositions()
+    {
+        RoomObjectManager.Instance.GetCustomPositions(
+            positions => { if (this != null) ApplyCustomPositions(positions); },
+            err => Debug.LogWarning("[RoomDataManager] 커스텀 위치 로드 실패: " + err));
+    }
+
+    public void ApplyCustomPositions(List<RoomCustomPosition> positions)
+    {
+        _positions.Clear();
+        if (positions != null)
+            foreach (var position in positions)
+                if (!string.IsNullOrEmpty(position.ObjectId)) _positions[position.ObjectId] = position;
+        ApplyRoomObjects(_lastObjects);
+    }
+
+    // Skin loading can replace the desk after the initial Firestore snapshot.
+    public void RefreshSurfacePlacements()
+    {
+        var spawner = GetComponent<OntologySpawnManager>();
+        if (spawner == null) return;
+        foreach (var obj in _lastObjects)
+        {
+            if (obj == null || (!string.IsNullOrEmpty(obj.ObjectId) && _positions.ContainsKey(obj.ObjectId))) continue;
+            var item = Lookup(NormalizeName(obj.ObjectType));
+            if (item != null && item.gameObject.activeInHierarchy)
+                spawner.AlignWithTableSurface(item);
+        }
+    }
+
+    // Reconcile the complete server snapshot, rather than only announcing new items.
+    public void ApplyRoomObjects(List<RoomObject> objects)
+    {
+        _lastObjects = objects ?? new List<RoomObject>();
+        RebuildItemIndex();
+        var desired = new Dictionary<string, RoomObject>();
+        var data = new RoomData();
+        foreach (var obj in _lastObjects)
+        {
+            if (obj == null || string.IsNullOrEmpty(obj.ObjectType)) continue;
+            desired[NormalizeName(obj.ObjectType)] = obj;
+            data.furnitures.Add(ToFurnitureItemData(obj, _positions));
+        }
+        Load(data);
+
+        foreach (var item in FindObjectsOfType<OntologyItem>(true))
+        {
+            if (item.gameObject.scene != gameObject.scene) continue;
+            string key = NormalizeName(item.name);
+            if (!desired.ContainsKey(key) || Lookup(key) != item) item.gameObject.SetActive(false);
+        }
+        _renderedTypes.RemoveWhere(key => !desired.ContainsKey(key));
+        var spawner = GetComponent<OntologySpawnManager>();
+        foreach (var pair in desired)
+        {
+            var item = Lookup(pair.Key);
+            if (item == null || spawner == null)
+            {
+                Debug.LogWarning($"[RoomDataManager] 표시할 OntologyItem 또는 소환 매니저 없음: {pair.Key}");
+                continue;
+            }
+            if (!_renderedTypes.Contains(pair.Key) || !item.gameObject.activeSelf)
+                spawner.Spawn(item);
+            var obj = pair.Value;
+            if (!string.IsNullOrEmpty(obj.ObjectId) && _positions.TryGetValue(obj.ObjectId, out var position))
+                item.transform.position = new Vector3(position.PositionX, position.PositionY, position.PositionZ);
+            _renderedTypes.Add(pair.Key);
+#if PAPER_EVALUATION
+            Debug.Log($"[RoomVisual] type={obj.ObjectType} zone={obj.PlacementZone} active={item.gameObject.activeInHierarchy} renderers={item.GetComponentsInChildren<Renderer>().Length} position={item.transform.position}");
+#endif
+        }
     }
 
     // 온톨로지가 새 오브젝트를 추론·배치했을 때 토스트 알림 + 씬 배치
@@ -69,40 +140,15 @@ public class RoomDataManager : MonoBehaviour
     {
         foreach (var obj in inferred)
         {
-            string concept = string.IsNullOrEmpty(obj.InferredFromConcept)
-                ? obj.InferredFrom
-                : obj.InferredFromConcept;
-            string msg = $"{concept} 기반으로 {obj.ObjectType}이(가) 방에 추가됐어요!";
-            Debug.Log($"[RoomDataManager] 추론 오브젝트 감지: {msg}");
+            Debug.Log($"[RoomDataManager] 추론 오브젝트 감지: {obj.ObjectType}");
 
             if (ToastController != null)
-                ToastController.Show("온톨로지 추천", msg, "myroom");
-
-            // ObjectType 문자열과 GameObject 이름이 같은 OntologyItem을 찾아 소환
-            var item = FindOntologyItemByType(obj.ObjectType);
-            if (item != null && OntologySpawnManager.Instance != null)
-                OntologySpawnManager.Instance.Spawn(item);
-            else
-                Debug.LogWarning($"[RoomDataManager] OntologyItem을 찾지 못함: objectType={obj.ObjectType}");
+                ToastController.Show("방 업데이트", "생활 기록을 바탕으로 방에 새 소품을 추가했어요!", "myroom");
         }
     }
 
-    // objectType(정규화 이름) → 씬의 OntologyItem 레지스트리.
-    // 최초 조회 시 1회 구축하고, 미스가 나면 1회만 재구축해 런타임 추가/씬 전환에 대응.
+    // objectType → this room scene's OntologyItem registry, including inactive templates.
     private Dictionary<string, OntologyItem> _itemIndex;
-
-    private OntologyItem FindOntologyItemByType(string objectType)
-    {
-        if (string.IsNullOrEmpty(objectType)) return null;
-        string target = NormalizeName(objectType);
-
-        var hit = Lookup(target);
-        if (hit != null) return hit;
-
-        // 미스: 캐시가 비었거나 오래됐을 수 있음 → 1회 재구축 후 재시도.
-        RebuildItemIndex();
-        return Lookup(target);
-    }
 
     private OntologyItem Lookup(string normalizedKey)
     {
@@ -117,6 +163,7 @@ public class RoomDataManager : MonoBehaviour
         _itemIndex = new Dictionary<string, OntologyItem>();
         foreach (var item in FindObjectsOfType<OntologyItem>(true))
         {
+            if (item.gameObject.scene != gameObject.scene) continue;
             string key = NormalizeName(item.gameObject.name);
             bool exact = item.gameObject.name.Trim().ToLowerInvariant() == key; // "coffee_cup (1)" 배제
             if (!_itemIndex.TryGetValue(key, out var existing) || existing == null || exact)

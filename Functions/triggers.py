@@ -107,8 +107,18 @@ def _handle_triple_written(event: Any) -> None:
 # Firebase Functions 데코레이터 등록 (배포 환경에서만 실제 동작)
 try:
     from firebase_functions import firestore_fn  # type: ignore[import]
+    from firebase_functions.options import MemoryOption
 
-    @firestore_fn.on_document_written(document="temp_triples/{uid}/items/{itemId}")
+    @firestore_fn.on_document_written(
+        document="temp_triples/{uid}/items/{itemId}",
+        region="asia-northeast3",
+        memory=MemoryOption.MB_256,
+        cpu="gcf_gen1",
+        concurrency=1,
+        timeout_sec=60,
+        min_instances=0,
+        max_instances=10,
+    )
     def on_new_triple_written(event: Any) -> None:  # type: ignore[misc]
         _handle_triple_written(event)
 

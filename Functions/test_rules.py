@@ -790,8 +790,7 @@ def test_blank_node_detection(rules: dict[str, str]) -> bool:
     results.append(check("동일 퀘스트 중복 생성 방지 (1개 유지)",
                          dup_count == 1, f"실제 {dup_count}개"))
 
-    # 엣지 E1: quality 50, 55, 70인 수면 3개 → 60 미만 2개 조건 충족, 중복 방지로 1개만
-    # deduplicate_quests 후처리로 동일 title 중복 제거 → 정확히 1개
+    # 엣지 E1: quality 50, 55, 70 중 대상이 다른 저품질 수면 2건의 질문 보존.
     g = load_base_graph()
     user = _add_user(g, "r6_edge_e1")
     for i, qual in enumerate([50, 55, 70]):
@@ -799,11 +798,11 @@ def test_blank_node_detection(rules: dict[str, str]) -> bool:
     apply_rule(g, rules["missing_sleep_cause"])
     removed_e1 = deduplicate_quests(g)   # 후처리: 중복 Quest 제거
     quest_count = sum(1 for t in quest_titles(g) if t == title)
-    results.append(check("여러 저품질 수면(50, 55) → 중복 Quest 제거 후 정확히 1개",
-                         quest_count == 1, f"실제 {quest_count}개 (deduplicate_quests 적용)"))
-    assert removed_e1 >= 1, f"E1: deduplicate_quests 제거 수 {removed_e1} (기대 >= 1)"
+    results.append(check("여러 저품질 수면(50, 55) → 답변 대상별 질문 2개",
+                         quest_count == 2, f"실제 {quest_count}개 (deduplicate_quests 적용)"))
+    assert removed_e1 == 0, "서로 다른 수면 기록의 답변 대상을 제거하면 안 됨"
 
-    # 엣지 E2: 3일 연속 저품질 수면 → deduplicate_quests 후처리로 1개 유지
+    # 엣지 E2: 서로 다른 저품질 수면 기록 3건 → 질문 3개 유지
     g = load_base_graph()
     user = _add_user(g, "r6_edge_e2")
     for day in range(3):
@@ -815,9 +814,9 @@ def test_blank_node_detection(rules: dict[str, str]) -> bool:
     apply_rule(g, rules["missing_sleep_cause"])
     removed_e2 = deduplicate_quests(g)   # 후처리: 중복 Quest 제거
     quest_count = sum(1 for t in quest_titles(g) if t == title)
-    results.append(check("3일 연속 저품질 수면 → 중복 Quest 제거 후 정확히 1개",
-                         quest_count == 1, f"실제 {quest_count}개 (deduplicate_quests 적용)"))
-    assert removed_e2 >= 1, f"E2: deduplicate_quests 제거 수 {removed_e2} (기대 >= 1)"
+    results.append(check("서로 다른 저품질 수면 3건 → 답변 대상별 질문 3개",
+                         quest_count == 3, f"실제 {quest_count}개 (deduplicate_quests 적용)"))
+    assert removed_e2 == 0, "서로 다른 수면 기록의 답변 대상을 제거하면 안 됨"
 
     # 반례 E1: quality 60 (경계값) → 미생성
     g = load_base_graph()

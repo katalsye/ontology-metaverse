@@ -14,6 +14,8 @@ public class RoomObjectManager : MonoBehaviour
     private ListenerRegistration _roomListener;
     private string _listeningUid;
 
+    public bool IsReadyForRoomListener => auth?.CurrentUser != null && db != null;
+
     public event Action<List<RoomObject>> OnRoomObjectsChanged;
 
     // 온톨로지가 새로 추론해서 배치한 오브젝트가 감지될 때 발생
@@ -231,6 +233,8 @@ public class RoomObjectManager : MonoBehaviour
     public void StartRoomListener()
     {
         if (!AuthGuard.RequireLogin(auth, nameof(StartRoomListener))) return;
+
+        if (_roomListener != null && _listeningUid == auth.CurrentUser.UserId) return;
 
         StopRoomListener();
         string uid = auth.CurrentUser.UserId;

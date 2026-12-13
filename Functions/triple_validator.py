@@ -20,7 +20,7 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from rdflib import Graph, Namespace, RDF, OWL, RDFS
+from rdflib import Graph, Namespace, RDF, OWL, RDFS, Literal
 from rdflib.namespace import XSD
 
 logger = logging.getLogger(__name__)
@@ -557,8 +557,14 @@ def _coerce_bool(val_str: str) -> tuple[str, str]:
 
 # ── Quest 중복 제거 ───────────────────────────────────────────────────────────
 
+def quest_identity(quest_type, title, target_entity="", target_value="") -> tuple:
+    """Stable identity shared by graph deduplication and document persistence."""
+    return tuple(str(value) if value is not None else ""
+                 for value in (quest_type, title, target_entity, target_value))
+
+
 def deduplicate_quests(graph: Graph) -> int:
-    """(user, questType, title) 조합의 중복 Quest 트리플 제거. 제거된 Quest 수 반환.
+    """같은 사용자·종류·제목·답변 대상의 중복 Quest 제거. 제거 수 반환.
 
     RDFLib CONSTRUCT는 WHERE절 매칭을 모두 모은 뒤 한 번에 그래프에 추가하므로,
     FILTER NOT EXISTS가 동시 실행 시 중복을 막지 못한다.
@@ -584,13 +590,18 @@ def deduplicate_quests(graph: Graph) -> int:
                prod:title ?title .
     }
     """
-    rows = list(graph.query(all_quests_query))
+    rows = sorted(graph.query(all_quests_query), key=lambda row: (
+        (row.quest, PROD.isCompleted, Literal(True)) not in graph,
+        str(row.quest)))
 
-    # (user, questType, title) → 첫 번째 Quest URI만 유지, 나머지는 제거 대상
+    # Keep completed nodes first; an identical pending replay must not undo completion.
     seen: dict[tuple, _URIRef] = {}
     to_remove: list[_URIRef] = []
     for row in rows:
-        key = (str(row.user), str(row.questType), str(row.title))
+        key = (str(row.user), *quest_identity(
+            row.questType, row.title,
+            graph.value(row.quest, PROD.targetEntity),
+            graph.value(row.quest, PROD.targetValue)))
         if key not in seen:
             seen[key] = row.quest
         else:

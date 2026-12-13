@@ -56,6 +56,10 @@ public class OntologySpawnManager : MonoBehaviour
     {
         if (item == null) return;
 
+        // A template pivot is not its mesh bottom. Restore desk items onto the
+        // actual furniture surface even when their authored home position is free.
+        AlignWithTableSurface(item);
+
         if (item.zone == OntologyItem.OntologyZone.Ignore || !IsOccupied(item.transform.position, item))
         {
             item.gameObject.SetActive(true);
@@ -64,7 +68,57 @@ public class OntologySpawnManager : MonoBehaviour
 
         Vector3 spawnPos = FindFreePosition(item);
         item.transform.position = spawnPos;
+        AlignWithTableSurface(item);
         item.gameObject.SetActive(true);
+    }
+
+    public void AlignWithTableSurface(OntologyItem item)
+    {
+        if (item.zone != OntologyItem.OntologyZone.TableSurface
+            || !TryGetTableBounds(out Bounds table)
+            || !TryGetWorldBounds(item.transform, out Bounds mesh, true)) return;
+
+        float x = table.size.x >= mesh.size.x
+            ? Mathf.Clamp(mesh.center.x, table.min.x + mesh.extents.x, table.max.x - mesh.extents.x)
+            : table.center.x;
+        float z = table.size.z >= mesh.size.z
+            ? Mathf.Clamp(mesh.center.z, table.min.z + mesh.extents.z, table.max.z - mesh.extents.z)
+            : table.center.z;
+        item.transform.position += new Vector3(x - mesh.center.x, table.max.y - mesh.min.y, z - mesh.center.z);
+#if PAPER_EVALUATION
+        Debug.Log($"[RoomSurface] item={item.name} tableMin={table.min} tableMax={table.max} position={item.transform.position}");
+#endif
+    }
+
+    bool TryGetTableBounds(out Bounds bounds)
+    {
+        bounds = default;
+        bool found = false;
+        foreach (var editor in FindObjectsOfType<FurnitureEditController>(true))
+        {
+            if (editor.gameObject.scene != gameObject.scene || editor.deskObject == null) continue;
+            foreach (var customizer in FindObjectsOfType<RoomFurnitureCustomizer>(true))
+            {
+                if (customizer.gameObject.scene != gameObject.scene) continue;
+                var surface = customizer.GetPlacementSurfaceRenderer(editor.deskObject);
+                if (surface != null)
+                {
+                    bounds = surface.bounds;
+                    return true;
+                }
+            }
+            foreach (var renderer in editor.deskObject.GetComponentsInChildren<Renderer>())
+            {
+                // Decorations are children of the desk too; counting them makes
+                // the surface rise to the calendar/cup's top on each restore.
+                if (!renderer.enabled || renderer.GetComponentInParent<OntologyItem>() != null
+                    || (editor.deskItemParent != null && renderer.transform.IsChildOf(editor.deskItemParent))) continue;
+                if (!found) { bounds = renderer.bounds; found = true; }
+                else bounds.Encapsulate(renderer.bounds);
+            }
+            return found;
+        }
+        return false;
     }
 
     // ── 내부 로직 ─────────────────────────────────────────────
@@ -101,6 +155,8 @@ public class OntologySpawnManager : MonoBehaviour
 
     Vector3 GetRandomCandidate(OntologyItem.OntologyZone zone)
     {
+        if (zone == OntologyItem.OntologyZone.TableSurface && TryGetTableBounds(out Bounds table))
+            return new Vector3(Random.Range(table.min.x, table.max.x), table.max.y, Random.Range(table.min.z, table.max.z));
         var fec = FurnitureEditController.Instance;
         if (fec == null) return Vector3.zero;
 
@@ -199,9 +255,9 @@ public class OntologySpawnManager : MonoBehaviour
         return false;
     }
 
-    static bool TryGetWorldBounds(Transform anchor, out Bounds bounds)
+    static bool TryGetWorldBounds(Transform anchor, out Bounds bounds, bool includeInactive = false)
     {
-        var rens = anchor.GetComponentsInChildren<Renderer>();
+        var rens = anchor.GetComponentsInChildren<Renderer>(includeInactive);
         if (rens.Length == 0) { bounds = default; return false; }
         bounds = rens[0].bounds;
         for (int i = 1; i < rens.Length; i++) bounds.Encapsulate(rens[i].bounds);

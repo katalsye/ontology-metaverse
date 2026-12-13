@@ -56,6 +56,9 @@ public class RoomFurnitureCustomizer : MonoBehaviour
                  "variant별로 다르면 modelOffsets[variant번호]에 각각 입력.\n" +
                  "비어있거나 해당 인덱스 없으면 (0,0,0) = 보정 없음.")]
         public Vector3[] modelOffsets;
+
+        [Tooltip("소품을 올릴 본체 Renderer 경로(모델 번호 순). 의자나 장식물은 포함하지 않음.")]
+        public string[] placementSurfacePaths;
     }
 
     [Header("데이터 (모델/색상 카탈로그 — Closet과 공유 에셋)")]
@@ -91,6 +94,22 @@ public class RoomFurnitureCustomizer : MonoBehaviour
             ApplyEntry(e);
     }
 
+    public Renderer GetPlacementSurfaceRenderer(GameObject target)
+    {
+        if (entries == null) return null;
+        foreach (var entry in entries)
+        {
+            if (entry.target != target || entry.placementSurfacePaths == null
+                || entry.modelIndex < 0 || entry.modelIndex >= entry.placementSurfacePaths.Length) continue;
+            string path = entry.placementSurfacePaths[entry.modelIndex];
+            if (string.IsNullOrEmpty(path)) return null;
+            var clone = target.transform.Find(SpawnName);
+            var surface = FindRendererByPath(clone != null ? clone : target.transform, path);
+            return surface != null && surface.enabled && surface.gameObject.activeInHierarchy ? surface : null;
+        }
+        return null;
+    }
+
     /// <summary>한 가구에 모델+색상 적용.</summary>
     public void ApplyEntry(Entry e)
     {
@@ -99,6 +118,9 @@ public class RoomFurnitureCustomizer : MonoBehaviour
             ? e.modelOffsets[e.modelIndex] : Vector3.zero;
         ApplyModel(e.target, e.keepVisible, e.furnitureId, e.modelIndex, offset);
         ApplyColor(e.target, e.furnitureId, e.modelIndex, e.colorIndex);
+        var room = RoomDataManager.Instance;
+        if (room != null && room.gameObject.scene == e.target.scene)
+            room.RefreshSurfacePlacements();
     }
 
     // ── 모델 교체 ──────────────────────────────────────────────
@@ -114,7 +136,11 @@ public class RoomFurnitureCustomizer : MonoBehaviour
 
         // 기존 클론 제거
         var existing = target.transform.Find(SpawnName);
-        if (existing != null) DestroySafe(existing.gameObject);
+        if (existing != null)
+        {
+            existing.gameObject.SetActive(false);
+            DestroySafe(existing.gameObject);
+        }
 
         // variant 0 또는 데이터 없음 → 본체 모델로 복귀 (본체 메시 다시 켜기)
         var variant = catalog != null ? catalog.GetVariant(furnitureId, variantIndex) : null;

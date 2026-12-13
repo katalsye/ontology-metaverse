@@ -87,6 +87,11 @@ Unity/[Aa]ssets/StreamingAssets/*.task.meta
 Unity/[Aa]ssets/StreamingAssets/*.tflite.meta
 # Python / Cloud Functions
 __pycache__/
+.pytest_cache/
+# Discarded evaluator bring-up runs (not paper evidence)
+/Docs/experiments/results/pilot-*/
+# Local Editor diagnostics include machine/session details; status is documented separately.
+/Docs/experiments/results/unity-checks-*/editor*.log
 *.py[cod]
 *$py.class
 *.so
@@ -113,6 +118,7 @@ Unity/Assets/02_Scripts/Config/AuthConfig.asset.meta
 # OMC 세션 기록
 .omc/
 # Firebase 서비스 계정 키 (절대 git에 올리면 안 됨)
+/Functions/.env*
 serviceAccountKey.json
 *serviceAccountKey*.json
 

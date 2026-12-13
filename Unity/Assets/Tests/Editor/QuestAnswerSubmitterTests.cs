@@ -17,6 +17,14 @@ namespace OntologyMetaverse.Tests.Editor
         private const string Base = "http://7team.dev/ontology#";
         private const string TestTag = "qas_test_";
 
+        [OneTimeTearDown]
+        public void CloseDatabase()
+        {
+            // Release cached native statements before Unity shuts down Mono.
+            // Row cleanup still happens after each test; closing does not delete the DB.
+            SQLiteManager.Instance.Dispose();
+        }
+
         [TearDown]
         public void Cleanup()
         {

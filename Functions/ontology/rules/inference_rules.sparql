@@ -396,7 +396,7 @@ WHERE {
 # Rule 6-E — missing_sleep_cause (수면 원인 빈 노드)
 # SleepData.quality 60 미만인데 cause 속성 없음
 # → "어젯밤 잠이 잘 안 왔어? 이유가 있었어?" 퀘스트 생성
-# ── 같은 User에서 중복 생성 방지: 미완료 동일 퀘스트가 없는 경우에만
+# ── 같은 User·SleepData에 대한 미완료 질문이 없는 경우에만 생성
 # ══════════════════════════════════════════════════════════════════════════════
 # RULE_ID: missing_sleep_cause
 CONSTRUCT {
@@ -415,10 +415,11 @@ WHERE {
     FILTER (?qual < 60)
     FILTER NOT EXISTS { ?sleep prod:cause ?c }
 
-    # 동일 퀘스트가 이미 미완료 상태로 존재하면 중복 생성 억제
+    # 다른 수면 기록의 질문은 유지하고, 같은 답변 대상의 재전송만 억제
     FILTER NOT EXISTS {
         ?user prod:receivesQuest ?existing .
         ?existing prod:title "어젯밤 잠이 잘 안 왔어? 이유가 있었어?" ;
+                  prod:targetEntity ?sleep ;
                   prod:isCompleted false .
     }
 }

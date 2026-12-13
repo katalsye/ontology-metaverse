@@ -50,7 +50,7 @@ namespace OntologyMetaverse.DataCollection.SQLite
             }
             catch (Exception e)
             {
-                Debug.LogError($"[SQLiteManager] DB 초기화 실패: {e.Message}");
+                Debug.LogError($"[SQLiteManager] DB 초기화 실패: {e}");
                 throw;
             }
         }
