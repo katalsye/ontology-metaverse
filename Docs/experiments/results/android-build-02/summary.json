@@ -1,0 +1,21 @@
+{
+  "build_date_kst": "2026-10-19",
+  "unity_version": "6000.3.10f1",
+  "result": "Succeeded",
+  "unity_exit_code": 0,
+  "build_errors": 0,
+  "apk_path": "Unity/Builds/paper-evaluation-02/MindRoom-paper.apk",
+  "apk_bytes": 207992922,
+  "apk_sha256": "77d015215a37cd4a89d2fc6caab8e052afd10d30d2faa47fe923eb3c83b6cf22",
+  "application_id": "com.ontology.metaverse",
+  "signing_sha1": "52:85:21:06:CC:32:B7:89:BE:3F:75:7B:D7:7A:A4:23:71:6E:08:60",
+  "signature_verified": true,
+  "define": "PAPER_EVALUATION",
+  "change": "Skip BatchScheduler automatic initialization and loops for synthetic-triple evaluation",
+  "installation": "success_adb_update_preserved_existing_data",
+  "runtime_verification": "automatic_collection_disabled_myroom_entry_and_activation_verified",
+  "login_preserved": true,
+  "automatic_collection_disabled": true,
+  "location_permission_requested": false,
+  "known_issue": "room_shop_items read PERMISSION_DENIED; firestore.rules has no matching collection rule; no rule changes or deployment performed"
+}

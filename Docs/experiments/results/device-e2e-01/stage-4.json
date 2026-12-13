@@ -1,0 +1,61 @@
+{
+  "stage": 4,
+  "passed": true,
+  "scope": "Live server documents and downloaded RDF",
+  "questions": [
+    {
+      "rewardAmount": 30,
+      "claimed": true,
+      "targetValue": "",
+      "completable": false,
+      "createdAt": "",
+      "completedAt": "2026-10-19T04:02:43.634775+00:00",
+      "isCompleted": true,
+      "questType": "데이터 보완형",
+      "targetEntityUri": "http://7team.dev/ontology#paper-device-20261019-01_location_0",
+      "title": "오늘 논문테스트카페 누구랑 갔어?"
+    },
+    {
+      "rewardAmount": 30,
+      "claimed": false,
+      "targetValue": "",
+      "completable": false,
+      "createdAt": "",
+      "completedAt": "2026-10-19T04:17:25.174112+00:00",
+      "isCompleted": true,
+      "questType": "데이터 보완형",
+      "targetEntityUri": "http://7team.dev/ontology#paper-device-20261019-01_location_1",
+      "title": "오늘 논문테스트카페 누구랑 갔어?"
+    }
+  ],
+  "objects": [
+    {
+      "objectId": "PlaceHabit:cafe_coffee_cup",
+      "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit",
+      "inferredFrom": "PlaceHabit:cafe",
+      "placementZone": "desk",
+      "objectType": "coffee_cup"
+    },
+    {
+      "objectId": "Persona:social_photo_frame_friends",
+      "inferredFromConcept": "http://7team.dev/ontology#Persona",
+      "inferredFrom": "Persona:social",
+      "placementZone": "wall",
+      "objectType": "photo_frame_friends"
+    }
+  ],
+  "pending": 0,
+  "graph_triples": 53,
+  "new_graph_write_observed": true,
+  "new_inference_observed": true,
+  "objects_match_pre_upload_offline_record": true,
+  "replay_documents_and_rdf_unchanged": null,
+  "companion_values": {
+    "http://7team.dev/ontology#paper-device-20261019-01_location_0": [
+      "친구랑"
+    ],
+    "http://7team.dev/ontology#paper-device-20261019-01_location_1": [
+      "가족이랑"
+    ]
+  }
+}

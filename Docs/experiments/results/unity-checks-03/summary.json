@@ -1,0 +1,36 @@
+{
+  "editor": "6000.3.10f1",
+  "platform": "EditMode",
+  "process_exit_code": 0,
+  "result": "Passed",
+  "total": 41,
+  "passed": 41,
+  "failed": 0,
+  "fixtures": [
+    {
+      "name": "QuestAnswerSubmitterTests",
+      "total": 12,
+      "passed": 12
+    },
+    {
+      "name": "QuestTests",
+      "total": 10,
+      "passed": 10
+    },
+    {
+      "name": "QuestUiRulesTests",
+      "total": 19,
+      "passed": 19
+    }
+  ],
+  "source_sha256": {
+    "Unity/Assets/Tests/Editor/QuestAnswerSubmitterTests.cs": "67ba543f2be900ccfd06691b1f73411c62dc3c72096161086d8cc5f7a33ceb25",
+    "Unity/Assets/Tests/Editor/QuestTests.cs": "d41aafe11f43cec3a4ed707bdd2d956df97c48c15199cec5c8f1d568a31dbdfb",
+    "Unity/Assets/Tests/Editor/QuestUiRulesTests.cs": "19d584447dd3f322e26460d94b81353720d6e818f2094778736439f7abc8aeec",
+    "Unity/Assets/02_Scripts/Firebase/Manager/QuestAnswerSubmitter.cs": "ea37e11a6e62eca219caac394e702edfcae4a16a52f823a05746a46148920e27",
+    "Unity/Assets/02_Scripts/Firebase/CRUD/Quest.cs": "a684b6d34459ad7bc8ddb12993316a99ffa24fcb8393bc21fe5ccfc561c9df2f",
+    "Unity/Assets/02_Scripts/UI/MyRoom/QuestUiRules.cs": "e3950c1bd73d3dd7012d1acdef0bb2c58062fe7821c879cc7e823887e858a827",
+    "Unity/Assets/02_Scripts/DataCollection/SQLite/SQLiteManager.cs": "e70aef6029d18f2c4961b6e60506394fb031f01525329f303eb72bf71dbd12d2"
+  },
+  "scope": "Selected local Unity tests only; no Android rendering or live Firebase validation"
+}

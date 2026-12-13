@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="48" result="Passed" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:55:03Z" duration="7.4546228">
+  <test-suite type="TestSuite" id="1000" name="마인드룸" fullname="마인드룸" runstate="Runnable" testcasecount="197" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:55:03Z" duration="7.454623" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1231" name="Assembly-CSharp-Editor.dll" fullname="C:/ontology-metaverse/Unity/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="197" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:55:03Z" duration="7.438865" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="26520" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1232" name="OntologyMetaverse" fullname="OntologyMetaverse" runstate="Runnable" testcasecount="197" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:55:03Z" duration="7.432182" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1233" name="Tests" fullname="OntologyMetaverse.Tests" runstate="Runnable" testcasecount="197" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:55:03Z" duration="7.426464" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1234" name="Editor" fullname="OntologyMetaverse.Tests.Editor" runstate="Runnable" testcasecount="197" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:55:03Z" duration="7.420709" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1096" name="QuestAnswerSubmitterTests" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.335607" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1097" name="TrySubmit_Companion_InsertsTripleOnTargetEntity" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_Companion_InsertsTripleOnTargetEntity" methodname="TrySubmit_Companion_InsertsTripleOnTargetEntity" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="701785768" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.129721" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[SQLiteManager] 4개 테이블 생성/확인 완료
+[SQLiteManager] DB 초기화 완료: C:/Users/User/AppData/LocalLow/ontology/마인드룸\ontology_metaverse.db
+]]></output>
+              </test-case>
+              <test-case id="1106" name="TrySubmit_CompanionWithoutTargetEntityUri_Fails" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_CompanionWithoutTargetEntityUri_Fails" methodname="TrySubmit_CompanionWithoutTargetEntityUri_Fails" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="512707396" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.001417" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="TrySubmit_Emotion_FindsSubjectByActivityTypeAndInsertsTriple" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_Emotion_FindsSubjectByActivityTypeAndInsertsTriple" methodname="TrySubmit_Emotion_FindsSubjectByActivityTypeAndInsertsTriple" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="1997983630" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.035369" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1108" name="TrySubmit_EmotionLookupNotFound_Fails" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_EmotionLookupNotFound_Fails" methodname="TrySubmit_EmotionLookupNotFound_Fails" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="1088087480" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.001487" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1107" name="TrySubmit_EmotionWithoutTargetValue_Fails" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_EmotionWithoutTargetValue_Fails" methodname="TrySubmit_EmotionWithoutTargetValue_Fails" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="1923884922" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000741" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1104" name="TrySubmit_EmptyAnswer_Fails" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_EmptyAnswer_Fails" methodname="TrySubmit_EmptyAnswer_Fails" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="214539539" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000697" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1099" name="TrySubmit_EventReview_InsertsTripleOnTargetEntity" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_EventReview_InsertsTripleOnTargetEntity" methodname="TrySubmit_EventReview_InsertsTripleOnTargetEntity" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="523097784" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.018517" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1103" name="TrySubmit_MusicMood_FindsSubjectByGenreAndInsertsTriple" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_MusicMood_FindsSubjectByGenreAndInsertsTriple" methodname="TrySubmit_MusicMood_FindsSubjectByGenreAndInsertsTriple" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="621146157" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.037064" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1102" name="TrySubmit_Purpose_FindsSubjectByPlaceNameAndInsertsTriple" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_Purpose_FindsSubjectByPlaceNameAndInsertsTriple" methodname="TrySubmit_Purpose_FindsSubjectByPlaceNameAndInsertsTriple" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="39714591" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.037424" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1098" name="TrySubmit_SleepCause_InsertsTripleOnTargetEntity" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_SleepCause_InsertsTripleOnTargetEntity" methodname="TrySubmit_SleepCause_InsertsTripleOnTargetEntity" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="244911812" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.017022" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1100" name="TrySubmit_StressReason_InsertsTripleOnTargetEntity" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_StressReason_InsertsTripleOnTargetEntity" methodname="TrySubmit_StressReason_InsertsTripleOnTargetEntity" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="1032116980" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.016392" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1105" name="TrySubmit_UnmappedTitle_Fails" fullname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests.TrySubmit_UnmappedTitle_Fails" methodname="TrySubmit_UnmappedTitle_Fails" classname="OntologyMetaverse.Tests.Editor.QuestAnswerSubmitterTests" runstate="Runnable" seed="1426789661" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000966" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[SQLiteManager] DB 연결 종료
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1109" name="QuestTests" fullname="OntologyMetaverse.Tests.Editor.QuestTests" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.011879" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1120" name="CompleteQuest_TogglesIsCompleted_WithoutAffectingOtherFields" fullname="OntologyMetaverse.Tests.Editor.QuestTests.CompleteQuest_TogglesIsCompleted_WithoutAffectingOtherFields" methodname="CompleteQuest_TogglesIsCompleted_WithoutAffectingOtherFields" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" seed="1268103891" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.001469" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1110" name="FromMap_AllFieldsPresent_MapsAllPropertiesCorrectly" fullname="OntologyMetaverse.Tests.Editor.QuestTests.FromMap_AllFieldsPresent_MapsAllPropertiesCorrectly" methodname="FromMap_AllFieldsPresent_MapsAllPropertiesCorrectly" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" seed="972015669" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000537" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1116" name="FromMap_ClaimedTrue_ParsesTrue" fullname="OntologyMetaverse.Tests.Editor.QuestTests.FromMap_ClaimedTrue_ParsesTrue" methodname="FromMap_ClaimedTrue_ParsesTrue" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" seed="810710730" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000182" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1111" name="FromMap_EmptyMap_DefaultsToEmptyValues" fullname="OntologyMetaverse.Tests.Editor.QuestTests.FromMap_EmptyMap_DefaultsToEmptyValues" methodname="FromMap_EmptyMap_DefaultsToEmptyValues" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" seed="489287826" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000282" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1115" name="FromMap_IsCompleted_ParsesBoolValue" fullname="OntologyMetaverse.Tests.Editor.QuestTests.FromMap_IsCompleted_ParsesBoolValue" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.003527" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1113" name="FromMap_IsCompleted_ParsesBoolValue(True,True)" fullname="OntologyMetaverse.Tests.Editor.QuestTests.FromMap_IsCompleted_ParsesBoolValue(True,True)" methodname="FromMap_IsCompleted_ParsesBoolValue" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" seed="1806333132" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.001989" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1114" name="FromMap_IsCompleted_ParsesBoolValue(False,False)" fullname="OntologyMetaverse.Tests.Editor.QuestTests.FromMap_IsCompleted_ParsesBoolValue(False,False)" methodname="FromMap_IsCompleted_ParsesBoolValue" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" seed="153900145" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000099" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1112" name="FromMap_RewardAmountAsLong_ConvertsToInt" fullname="OntologyMetaverse.Tests.Editor.QuestTests.FromMap_RewardAmountAsLong_ConvertsToInt" methodname="FromMap_RewardAmountAsLong_ConvertsToInt" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" seed="1338466338" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000237" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1117" name="ToMap_DoesNotIncludeIndex" fullname="OntologyMetaverse.Tests.Editor.QuestTests.ToMap_DoesNotIncludeIndex" methodname="ToMap_DoesNotIncludeIndex" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" seed="231676429" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000233" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1119" name="ToMap_FromMap_RoundTrip_PreservesFields" fullname="OntologyMetaverse.Tests.Editor.QuestTests.ToMap_FromMap_RoundTrip_PreservesFields" methodname="ToMap_FromMap_RoundTrip_PreservesFields" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" seed="1758897997" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000346" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1118" name="ToMap_NullOptionalFields_BecomeEmptyStrings" fullname="OntologyMetaverse.Tests.Editor.QuestTests.ToMap_NullOptionalFields_BecomeEmptyStrings" methodname="ToMap_NullOptionalFields_BecomeEmptyStrings" classname="OntologyMetaverse.Tests.Editor.QuestTests" runstate="Runnable" seed="218746685" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000406" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1121" name="QuestUiRulesTests" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.017459" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1136" name="Daily_TypeLabelAndStyle_AreCorrect" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.Daily_TypeLabelAndStyle_AreCorrect" methodname="Daily_TypeLabelAndStyle_AreCorrect" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="57303324" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000617" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1124" name="DataFill_Active_ShowsAnswerSection" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.DataFill_Active_ShowsAnswerSection" methodname="DataFill_Active_ShowsAnswerSection" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="2136557134" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000167" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1125" name="DataFill_Done_HidesAnswerSection" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.DataFill_Done_HidesAnswerSection" methodname="DataFill_Done_HidesAnswerSection" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="1182096676" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000133" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1123" name="DataFill_TypeLabelAndStyle_AreCorrect" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.DataFill_TypeLabelAndStyle_AreCorrect" methodname="DataFill_TypeLabelAndStyle_AreCorrect" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="1172154370" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000224" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1129" name="LifeImprove_NeverShowsAnswerSection" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.LifeImprove_NeverShowsAnswerSection" methodname="LifeImprove_NeverShowsAnswerSection" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="1838799643" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000366" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1128" name="LifeImprove_TypeLabelAndStyle_AreCorrect" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.LifeImprove_TypeLabelAndStyle_AreCorrect" methodname="LifeImprove_TypeLabelAndStyle_AreCorrect" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="801654655" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000302" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1135" name="MapQuestType_Daily_ReturnsDaily" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.MapQuestType_Daily_ReturnsDaily" methodname="MapQuestType_Daily_ReturnsDaily" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="576928734" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000277" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1122" name="MapQuestType_DataFill_ReturnsDataFill" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.MapQuestType_DataFill_ReturnsDataFill" methodname="MapQuestType_DataFill_ReturnsDataFill" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="536294506" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000167" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1127" name="MapQuestType_Exercise_ReturnsLifeImprove" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.MapQuestType_Exercise_ReturnsLifeImprove" methodname="MapQuestType_Exercise_ReturnsLifeImprove" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="928196696" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000234" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1126" name="MapQuestType_LifeImprove_ReturnsLifeImprove" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.MapQuestType_LifeImprove_ReturnsLifeImprove" methodname="MapQuestType_LifeImprove_ReturnsLifeImprove" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="293204248" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000179" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="MapQuestType_UnknownString_DefaultsToDataFill" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.MapQuestType_UnknownString_DefaultsToDataFill" methodname="MapQuestType_UnknownString_DefaultsToDataFill" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="1427949583" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000159" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1142" name="ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.003376" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1138" name="ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed(Done,False,True)" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed(Done,False,True)" methodname="ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="1303908612" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000378" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1139" name="ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed(Done,True,False)" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed(Done,True,False)" methodname="ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="430198645" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000139" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1140" name="ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed(Active,False,False)" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed(Active,False,False)" methodname="ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="71914508" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000173" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1141" name="ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed(Active,True,False)" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed(Active,True,False)" methodname="ShouldShowClaimButton_OnlyWhenDoneAndUnclaimed" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="415362096" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000092" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1134" name="ShouldShowCompleteButton_OnlyWhenCompletableAndActive" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.ShouldShowCompleteButton_OnlyWhenCompletableAndActive" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.003548" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1130" name="ShouldShowCompleteButton_OnlyWhenCompletableAndActive(True,Active,True)" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.ShouldShowCompleteButton_OnlyWhenCompletableAndActive(True,Active,True)" methodname="ShouldShowCompleteButton_OnlyWhenCompletableAndActive" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="1138525443" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000676" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1131" name="ShouldShowCompleteButton_OnlyWhenCompletableAndActive(True,Done,False)" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.ShouldShowCompleteButton_OnlyWhenCompletableAndActive(True,Done,False)" methodname="ShouldShowCompleteButton_OnlyWhenCompletableAndActive" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="377885321" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000263" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1132" name="ShouldShowCompleteButton_OnlyWhenCompletableAndActive(False,Active,False)" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.ShouldShowCompleteButton_OnlyWhenCompletableAndActive(False,Active,False)" methodname="ShouldShowCompleteButton_OnlyWhenCompletableAndActive" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="1474824016" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000137" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1133" name="ShouldShowCompleteButton_OnlyWhenCompletableAndActive(False,Done,False)" fullname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests.ShouldShowCompleteButton_OnlyWhenCompletableAndActive(False,Done,False)" methodname="ShouldShowCompleteButton_OnlyWhenCompletableAndActive" classname="OntologyMetaverse.Tests.Editor.QuestUiRulesTests" runstate="Runnable" seed="1129000102" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:54:56Z" duration="0.000092" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1164" name="RoomVisualizationTests" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:55:03Z" duration="7.030123" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1171" name="ActualRoomScene_HasConnectedRendererAndRenderableCupAndFrame" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.ActualRoomScene_HasConnectedRendererAndRenderableCupAndFrame" methodname="ActualRoomScene_HasConnectedRendererAndRenderableCupAndFrame" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="293003080" result="Passed" start-time="2026-10-19 04:54:56Z" end-time="2026-10-19 04:55:00Z" duration="3.415593" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1168" name="CustomPositionArrivingAfterSnapshot_UsesStableObjectId" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.CustomPositionArrivingAfterSnapshot_UsesStableObjectId" methodname="CustomPositionArrivingAfterSnapshot_UsesStableObjectId" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="980787880" result="Passed" start-time="2026-10-19 04:55:00Z" end-time="2026-10-19 04:55:00Z" duration="0.577638" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1165" name="InitialSnapshot_RestoresBothObjectsWithoutNewItemNotification" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.InitialSnapshot_RestoresBothObjectsWithoutNewItemNotification" methodname="InitialSnapshot_RestoresBothObjectsWithoutNewItemNotification" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="1719620955" result="Passed" start-time="2026-10-19 04:55:00Z" end-time="2026-10-19 04:55:01Z" duration="0.687288" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1169" name="Matching_PrefersExactNameAndDoesNotEnableDuplicateTemplate" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.Matching_PrefersExactNameAndDoesNotEnableDuplicateTemplate" methodname="Matching_PrefersExactNameAndDoesNotEnableDuplicateTemplate" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="1656463444" result="Passed" start-time="2026-10-19 04:55:01Z" end-time="2026-10-19 04:55:01Z" duration="0.495608" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1167" name="RemovedObjects_AreHiddenAndCanBeRestored" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.RemovedObjects_AreHiddenAndCanBeRestored" methodname="RemovedObjects_AreHiddenAndCanBeRestored" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="1997240085" result="Passed" start-time="2026-10-19 04:55:01Z" end-time="2026-10-19 04:55:02Z" duration="0.506751" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1166" name="RepeatedSnapshot_PreservesPositionAndDoesNotDuplicateItems" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.RepeatedSnapshot_PreservesPositionAndDoesNotDuplicateItems" methodname="RepeatedSnapshot_PreservesPositionAndDoesNotDuplicateItems" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="1071408494" result="Passed" start-time="2026-10-19 04:55:02Z" end-time="2026-10-19 04:55:03Z" duration="0.668711" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1170" name="Snapshot_DoesNotChangeObjectsInAnotherLoadedScene" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.Snapshot_DoesNotChangeObjectsInAnotherLoadedScene" methodname="Snapshot_DoesNotChangeObjectsInAnotherLoadedScene" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="449262731" result="Passed" start-time="2026-10-19 04:55:03Z" end-time="2026-10-19 04:55:03Z" duration="0.674281" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/User/AppData/LocalLow/ontology/마인드룸\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,15 @@
+{
+  "date_kst": "2026-10-19",
+  "device_model": "SM-S901N",
+  "apk_variant": "paper-evaluation-03",
+  "installation": "Success",
+  "launch_status": "ok",
+  "native_sqlite_load_logged": true,
+  "sqlite_tables_initialized": true,
+  "sqlite_select_1_passed": true,
+  "myroom_activated": true,
+  "automatic_sensor_collection_disabled": true,
+  "sqlite_type_initialization_error_found": false,
+  "remaining_known_error": "room_shop_items read PERMISSION_DENIED; rules unchanged",
+  "answer_stages_verified": false
+}

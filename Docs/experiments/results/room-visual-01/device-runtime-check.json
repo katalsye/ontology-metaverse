@@ -1,0 +1,17 @@
+{
+  "apk_variant": "paper-evaluation-04",
+  "apk_sha256": "957fb11e5a9b0f7b6220d2f7399b6f6701e4f17969bed3fe358a7d13c4427224",
+  "installation": "Success",
+  "launch_ok": true,
+  "sqlite_verified": true,
+  "cup_active": true,
+  "frame_active": true,
+  "permission_denied_found": false,
+  "type_initialization_error_found": false,
+  "screenshot_saved": true,
+  "screenshot_private_path": "build/room-visual-verification-01/apk4-room-screen.png",
+  "pixel_visibility_verified": true,
+  "table_surface_placement_verified": false,
+  "visual_observation": "Cup and frame visible in angle-04; cup floats above desk in APK4; placement correction in progress",
+  "screenshot_public_path": "Docs/experiments/results/room-visual-01/apk4-cup-floating.png"
+}

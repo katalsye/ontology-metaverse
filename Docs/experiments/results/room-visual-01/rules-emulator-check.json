@@ -1,0 +1,219 @@
+{
+  "scope": "Local demo Firestore emulator only",
+  "total": 53,
+  "passed": 53,
+  "checks": [
+    {
+      "name": "room_skins: owner create",
+      "passed": true
+    },
+    {
+      "name": "room_skins: owner read",
+      "passed": true
+    },
+    {
+      "name": "room_skins: owner update",
+      "passed": true
+    },
+    {
+      "name": "room_skins: owner delete",
+      "passed": true
+    },
+    {
+      "name": "room_skins: stranger read denied",
+      "passed": true
+    },
+    {
+      "name": "room_skins: stranger update denied",
+      "passed": true
+    },
+    {
+      "name": "room_skins: stranger delete denied",
+      "passed": true
+    },
+    {
+      "name": "room_skins: stranger create denied",
+      "passed": true
+    },
+    {
+      "name": "room_skins: anonymous read denied",
+      "passed": true
+    },
+    {
+      "name": "room_skins: anonymous update denied",
+      "passed": true
+    },
+    {
+      "name": "room_skins: anonymous delete denied",
+      "passed": true
+    },
+    {
+      "name": "room_skins: anonymous create denied",
+      "passed": true
+    },
+    {
+      "name": "room_skins: follower read denied",
+      "passed": true
+    },
+    {
+      "name": "room_skins: follower write denied",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: owner create",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: owner read",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: owner update",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: owner delete",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: stranger read denied",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: stranger update denied",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: stranger delete denied",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: stranger create denied",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: anonymous read denied",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: anonymous update denied",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: anonymous delete denied",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: anonymous create denied",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: follower read denied",
+      "passed": true
+    },
+    {
+      "name": "room_shop_items: follower write denied",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: owner create",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: owner read",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: owner update",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: owner delete",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: stranger read denied",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: stranger update denied",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: stranger delete denied",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: stranger create denied",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: anonymous read denied",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: anonymous update denied",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: anonymous delete denied",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: anonymous create denied",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: follower read denied",
+      "passed": true
+    },
+    {
+      "name": "room_custom_positions: follower write denied",
+      "passed": true
+    },
+    {
+      "name": "room_objects: owner read",
+      "passed": true
+    },
+    {
+      "name": "room_objects: owner write",
+      "passed": true
+    },
+    {
+      "name": "room_objects: accepted follower read",
+      "passed": true
+    },
+    {
+      "name": "room_objects: follower write denied",
+      "passed": true
+    },
+    {
+      "name": "room_objects: stranger read denied",
+      "passed": true
+    },
+    {
+      "name": "room_objects: anonymous read denied",
+      "passed": true
+    },
+    {
+      "name": "quests: owner read",
+      "passed": true
+    },
+    {
+      "name": "quests: owner write",
+      "passed": true
+    },
+    {
+      "name": "quests: stranger read denied",
+      "passed": true
+    },
+    {
+      "name": "quests: stranger write denied",
+      "passed": true
+    },
+    {
+      "name": "quests: anonymous read denied",
+      "passed": true
+    }
+  ]
+}

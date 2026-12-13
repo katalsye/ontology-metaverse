@@ -43,9 +43,13 @@ namespace OntologyMetaverse.OnDeviceAI.Gemma
 
         void Awake()
         {
+#if PAPER_EVALUATION
+            Debug.Log("[PaperEvaluation] Gemma download disabled; synthetic-triple UI verification only.");
+#else
             // FirebaseBootstrap은 Auth 모듈 init만 보장. 실제 사용자 로그인은 비동기로 별도 완료됨.
             // Storage 보안 규칙이 request.auth != null 요구하므로 CurrentUser가 살아있을 때까지 대기.
             FirebaseBootstrap.RunWhenReady(WaitForAuthThenDownload);
+#endif
         }
 
         /// <summary>

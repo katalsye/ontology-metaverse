@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "endpoint": {
+    "entryPoint": "on_new_triple_written",
+    "region": [
+      "asia-northeast3"
+    ],
+    "platform": "gcfv2",
+    "availableMemoryMb": 256,
+    "maxInstances": 10,
+    "minInstances": 0,
+    "concurrency": 1,
+    "timeoutSeconds": 60,
+    "cpu": "gcf_gen1",
+    "eventTrigger": {
+      "eventType": "google.cloud.firestore.document.v1.written",
+      "retry": false,
+      "eventFilters": {
+        "database": "(default)",
+        "namespace": "(default)"
+      },
+      "eventFilterPathPatterns": {
+        "document": "temp_triples/{uid}/items/{itemId}"
+      }
+    }
+  }
+}

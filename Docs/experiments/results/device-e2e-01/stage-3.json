@@ -1,0 +1,50 @@
+{
+  "stage": 3,
+  "passed": true,
+  "scope": "Live server documents and downloaded RDF",
+  "questions": [
+    {
+      "rewardAmount": 30,
+      "questType": "데이터 보완형",
+      "targetValue": "",
+      "completable": false,
+      "createdAt": "",
+      "completedAt": "2026-10-19T04:02:43.634775+00:00",
+      "isCompleted": true,
+      "targetEntityUri": "http://7team.dev/ontology#paper-device-20261019-01_location_0",
+      "title": "오늘 논문테스트카페 누구랑 갔어?"
+    },
+    {
+      "rewardAmount": 30,
+      "questType": "데이터 보완형",
+      "targetValue": "",
+      "completable": false,
+      "createdAt": "",
+      "completedAt": "",
+      "isCompleted": false,
+      "targetEntityUri": "http://7team.dev/ontology#paper-device-20261019-01_location_1",
+      "title": "오늘 논문테스트카페 누구랑 갔어?"
+    }
+  ],
+  "objects": [
+    {
+      "objectType": "coffee_cup",
+      "placementZone": "desk",
+      "objectId": "PlaceHabit:cafe_coffee_cup",
+      "inferredFrom": "PlaceHabit:cafe",
+      "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit"
+    }
+  ],
+  "pending": 0,
+  "graph_triples": 41,
+  "new_graph_write_observed": true,
+  "new_inference_observed": true,
+  "objects_match_pre_upload_offline_record": true,
+  "replay_documents_and_rdf_unchanged": true,
+  "companion_values": {
+    "http://7team.dev/ontology#paper-device-20261019-01_location_0": [
+      "친구랑"
+    ],
+    "http://7team.dev/ontology#paper-device-20261019-01_location_1": []
+  }
+}

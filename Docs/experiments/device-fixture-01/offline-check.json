@@ -1,0 +1,834 @@
+{
+  "passed": true,
+  "scope": "local inference only; uid remapped to paper_eval for validation",
+  "results": [
+    {
+      "input": [
+        {
+          "subject": "http://7team.dev/ontology#user_paper_eval",
+          "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "object": "http://7team.dev/ontology#User"
+        },
+        {
+          "subject": "http://7team.dev/ontology#user_paper_eval",
+          "predicate": "http://7team.dev/ontology#uid",
+          "object": "paper_eval",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        {
+          "subject": "http://7team.dev/ontology#user_paper_eval",
+          "predicate": "http://7team.dev/ontology#hasLocation",
+          "object": "http://7team.dev/ontology#paper-device-01_location_0"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+          "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "object": "http://7team.dev/ontology#Location"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+          "predicate": "http://7team.dev/ontology#placeName",
+          "object": "논문테스트카페",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+          "predicate": "http://7team.dev/ontology#purpose",
+          "object": "휴식",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+          "predicate": "http://7team.dev/ontology#placeType",
+          "object": "cafe",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        {
+          "subject": "http://7team.dev/ontology#user_paper_eval",
+          "predicate": "http://7team.dev/ontology#hasLocation",
+          "object": "http://7team.dev/ontology#paper-device-01_location_1"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_1",
+          "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "object": "http://7team.dev/ontology#Location"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_1",
+          "predicate": "http://7team.dev/ontology#placeName",
+          "object": "논문테스트카페",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_1",
+          "predicate": "http://7team.dev/ontology#purpose",
+          "object": "휴식",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_1",
+          "predicate": "http://7team.dev/ontology#placeType",
+          "object": "cafe",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        {
+          "subject": "http://7team.dev/ontology#user_paper_eval",
+          "predicate": "http://7team.dev/ontology#hasLocation",
+          "object": "http://7team.dev/ontology#paper-device-01_location_2"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_2",
+          "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "object": "http://7team.dev/ontology#Location"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_2",
+          "predicate": "http://7team.dev/ontology#placeName",
+          "object": "논문테스트다른카페",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_2",
+          "predicate": "http://7team.dev/ontology#purpose",
+          "object": "휴식",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_2",
+          "predicate": "http://7team.dev/ontology#placeType",
+          "object": "cafe",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_2",
+          "predicate": "http://7team.dev/ontology#companion",
+          "object": "친구",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "checks": [
+        {
+          "path": [
+            "graph",
+            "objects",
+            "coffee_cup"
+          ],
+          "expected": 1,
+          "label": "graph object coffee_cup",
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "path": [
+            "documents",
+            "objects",
+            "coffee_cup"
+          ],
+          "expected": 1,
+          "label": "saved object coffee_cup",
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "path": [
+            "documents",
+            "zones",
+            "coffee_cup"
+          ],
+          "expected": [
+            "desk"
+          ],
+          "label": "placement zone",
+          "actual": [
+            "desk"
+          ],
+          "passed": true
+        },
+        {
+          "path": [
+            "graph",
+            "quests",
+            "오늘 논문테스트카페 누구랑 갔어?"
+          ],
+          "expected": [
+            false,
+            false
+          ],
+          "label": "graph quest 오늘 논문테스트카페 누구랑 갔어?",
+          "actual": [
+            false,
+            false
+          ],
+          "passed": true
+        },
+        {
+          "path": [
+            "documents",
+            "quests",
+            "오늘 논문테스트카페 누구랑 갔어?"
+          ],
+          "expected": [
+            false,
+            false
+          ],
+          "label": "documents quest 오늘 논문테스트카페 누구랑 갔어?",
+          "actual": [
+            false,
+            false
+          ],
+          "passed": true
+        },
+        {
+          "label": "engine returned ok",
+          "expected": "ok",
+          "actual": "ok",
+          "passed": true
+        },
+        {
+          "label": "no engine errors",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "label": "temp inputs consumed",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        }
+      ],
+      "observation": {
+        "graph": {
+          "quests": {
+            "오늘 논문테스트카페 누구랑 갔어?": [
+              false,
+              false
+            ]
+          },
+          "objects": {
+            "coffee_cup": 1
+          },
+          "persona": {}
+        },
+        "documents": {
+          "quests": {
+            "오늘 논문테스트카페 누구랑 갔어?": [
+              false,
+              false
+            ]
+          },
+          "objects": {
+            "coffee_cup": 1
+          },
+          "zones": {
+            "coffee_cup": [
+              "desk"
+            ]
+          },
+          "persona": {}
+        }
+      },
+      "elapsed_ms": 2020.5025000032037,
+      "engine_result": {
+        "status": "ok",
+        "triples": 39,
+        "new_quests": [
+          "오늘 논문테스트카페 누구랑 갔어?",
+          "오늘 논문테스트카페 누구랑 갔어?"
+        ],
+        "missing_property_warnings": []
+      },
+      "messages": [],
+      "exception": null,
+      "passed": true,
+      "saved_documents": {
+        "quests/paper_eval": {
+          "quests": [
+            {
+              "title": "오늘 논문테스트카페 누구랑 갔어?",
+              "questType": "데이터 보완형",
+              "rewardAmount": 30,
+              "isCompleted": false,
+              "completable": false,
+              "createdAt": "",
+              "targetEntityUri": "http://7team.dev/ontology#paper-device-01_location_0",
+              "targetValue": "",
+              "completedAt": ""
+            },
+            {
+              "title": "오늘 논문테스트카페 누구랑 갔어?",
+              "questType": "데이터 보완형",
+              "rewardAmount": 30,
+              "isCompleted": false,
+              "completable": false,
+              "createdAt": "",
+              "targetEntityUri": "http://7team.dev/ontology#paper-device-01_location_1",
+              "targetValue": "",
+              "completedAt": ""
+            }
+          ]
+        },
+        "room_objects/paper_eval": {
+          "objects": [
+            {
+              "objectId": "PlaceHabit:cafe_coffee_cup",
+              "objectType": "coffee_cup",
+              "inferredFrom": "PlaceHabit:cafe",
+              "placementZone": "desk",
+              "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit"
+            }
+          ]
+        },
+        "room_snapshots/paper_eval/snapshots/2026-10-16": {
+          "objects": [
+            {
+              "objectId": "PlaceHabit:cafe_coffee_cup",
+              "objectType": "coffee_cup",
+              "inferredFrom": "PlaceHabit:cafe",
+              "placementZone": "desk",
+              "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit"
+            }
+          ],
+          "createdAt": "2026-10-16 16:25:43.192791+00:00",
+          "Date": "2026-10-16",
+          "SnapshotId": "2026-10-16"
+        }
+      },
+      "target_status_passed": true
+    },
+    {
+      "input": [
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+          "predicate": "http://7team.dev/ontology#companion",
+          "object": "친구랑",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "checks": [
+        {
+          "path": [
+            "graph",
+            "quests",
+            "오늘 논문테스트카페 누구랑 갔어?"
+          ],
+          "expected": [
+            false,
+            true
+          ],
+          "label": "graph quest 오늘 논문테스트카페 누구랑 갔어?",
+          "actual": [
+            false,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "path": [
+            "documents",
+            "quests",
+            "오늘 논문테스트카페 누구랑 갔어?"
+          ],
+          "expected": [
+            false,
+            true
+          ],
+          "label": "documents quest 오늘 논문테스트카페 누구랑 갔어?",
+          "actual": [
+            false,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "engine returned ok",
+          "expected": "ok",
+          "actual": "ok",
+          "passed": true
+        },
+        {
+          "label": "no engine errors",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "label": "temp inputs consumed",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        }
+      ],
+      "observation": {
+        "graph": {
+          "quests": {
+            "오늘 논문테스트카페 누구랑 갔어?": [
+              false,
+              true
+            ]
+          },
+          "objects": {
+            "coffee_cup": 1
+          },
+          "persona": {}
+        },
+        "documents": {
+          "quests": {
+            "오늘 논문테스트카페 누구랑 갔어?": [
+              false,
+              true
+            ]
+          },
+          "objects": {
+            "coffee_cup": 1
+          },
+          "zones": {
+            "coffee_cup": [
+              "desk"
+            ]
+          },
+          "persona": {}
+        }
+      },
+      "elapsed_ms": 1847.837699984666,
+      "engine_result": {
+        "status": "ok",
+        "triples": 41,
+        "new_quests": [],
+        "missing_property_warnings": []
+      },
+      "messages": [
+        {
+          "level": "WARNING",
+          "logger": "triple_validator",
+          "message": "TripleValidator: User 연결 없는 고립 노드: http://7team.dev/ontology#paper-device-01_location_0"
+        }
+      ],
+      "exception": null,
+      "passed": true,
+      "saved_documents": {
+        "quests/paper_eval": {
+          "quests": [
+            {
+              "title": "오늘 논문테스트카페 누구랑 갔어?",
+              "questType": "데이터 보완형",
+              "rewardAmount": 30,
+              "isCompleted": true,
+              "completable": false,
+              "createdAt": "",
+              "targetEntityUri": "http://7team.dev/ontology#paper-device-01_location_0",
+              "targetValue": "",
+              "completedAt": "2026-10-16T16:25:43.903752+00:00"
+            },
+            {
+              "title": "오늘 논문테스트카페 누구랑 갔어?",
+              "questType": "데이터 보완형",
+              "rewardAmount": 30,
+              "isCompleted": false,
+              "completable": false,
+              "createdAt": "",
+              "targetEntityUri": "http://7team.dev/ontology#paper-device-01_location_1",
+              "targetValue": "",
+              "completedAt": ""
+            }
+          ]
+        },
+        "room_objects/paper_eval": {
+          "objects": [
+            {
+              "objectId": "PlaceHabit:cafe_coffee_cup",
+              "objectType": "coffee_cup",
+              "inferredFrom": "PlaceHabit:cafe",
+              "placementZone": "desk",
+              "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit"
+            }
+          ]
+        },
+        "room_snapshots/paper_eval/snapshots/2026-10-16": {
+          "objects": [
+            {
+              "objectId": "PlaceHabit:cafe_coffee_cup",
+              "objectType": "coffee_cup",
+              "inferredFrom": "PlaceHabit:cafe",
+              "placementZone": "desk",
+              "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit"
+            }
+          ],
+          "createdAt": "2026-10-16 16:25:45.053198+00:00",
+          "Date": "2026-10-16",
+          "SnapshotId": "2026-10-16"
+        }
+      },
+      "target_status_passed": true
+    },
+    {
+      "input": [
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+          "predicate": "http://7team.dev/ontology#companion",
+          "object": "친구랑",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "checks": [
+        {
+          "path": [
+            "graph",
+            "quests",
+            "오늘 논문테스트카페 누구랑 갔어?"
+          ],
+          "expected": [
+            false,
+            true
+          ],
+          "label": "graph quest 오늘 논문테스트카페 누구랑 갔어?",
+          "actual": [
+            false,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "path": [
+            "documents",
+            "quests",
+            "오늘 논문테스트카페 누구랑 갔어?"
+          ],
+          "expected": [
+            false,
+            true
+          ],
+          "label": "documents quest 오늘 논문테스트카페 누구랑 갔어?",
+          "actual": [
+            false,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "engine returned ok",
+          "expected": "ok",
+          "actual": "ok",
+          "passed": true
+        },
+        {
+          "label": "no engine errors",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "label": "temp inputs consumed",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        }
+      ],
+      "observation": {
+        "graph": {
+          "quests": {
+            "오늘 논문테스트카페 누구랑 갔어?": [
+              false,
+              true
+            ]
+          },
+          "objects": {
+            "coffee_cup": 1
+          },
+          "persona": {}
+        },
+        "documents": {
+          "quests": {
+            "오늘 논문테스트카페 누구랑 갔어?": [
+              false,
+              true
+            ]
+          },
+          "objects": {
+            "coffee_cup": 1
+          },
+          "zones": {
+            "coffee_cup": [
+              "desk"
+            ]
+          },
+          "persona": {}
+        }
+      },
+      "elapsed_ms": 1829.8962999833748,
+      "engine_result": {
+        "status": "ok",
+        "triples": 41,
+        "new_quests": [],
+        "missing_property_warnings": []
+      },
+      "messages": [
+        {
+          "level": "WARNING",
+          "logger": "triple_validator",
+          "message": "TripleValidator: User 연결 없는 고립 노드: http://7team.dev/ontology#paper-device-01_location_0"
+        }
+      ],
+      "exception": null,
+      "passed": true,
+      "saved_documents": {
+        "quests/paper_eval": {
+          "quests": [
+            {
+              "title": "오늘 논문테스트카페 누구랑 갔어?",
+              "questType": "데이터 보완형",
+              "rewardAmount": 30,
+              "isCompleted": true,
+              "completable": false,
+              "createdAt": "",
+              "targetEntityUri": "http://7team.dev/ontology#paper-device-01_location_0",
+              "targetValue": "",
+              "completedAt": "2026-10-16T16:25:43.903752+00:00"
+            },
+            {
+              "title": "오늘 논문테스트카페 누구랑 갔어?",
+              "questType": "데이터 보완형",
+              "rewardAmount": 30,
+              "isCompleted": false,
+              "completable": false,
+              "createdAt": "",
+              "targetEntityUri": "http://7team.dev/ontology#paper-device-01_location_1",
+              "targetValue": "",
+              "completedAt": ""
+            }
+          ]
+        },
+        "room_objects/paper_eval": {
+          "objects": [
+            {
+              "objectId": "PlaceHabit:cafe_coffee_cup",
+              "objectType": "coffee_cup",
+              "inferredFrom": "PlaceHabit:cafe",
+              "placementZone": "desk",
+              "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit"
+            }
+          ]
+        },
+        "room_snapshots/paper_eval/snapshots/2026-10-16": {
+          "objects": [
+            {
+              "objectId": "PlaceHabit:cafe_coffee_cup",
+              "objectType": "coffee_cup",
+              "inferredFrom": "PlaceHabit:cafe",
+              "placementZone": "desk",
+              "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit"
+            }
+          ],
+          "createdAt": "2026-10-16 16:25:46.888848+00:00",
+          "Date": "2026-10-16",
+          "SnapshotId": "2026-10-16"
+        }
+      },
+      "target_status_passed": true
+    },
+    {
+      "input": [
+        {
+          "subject": "http://7team.dev/ontology#paper-device-01_location_1",
+          "predicate": "http://7team.dev/ontology#companion",
+          "object": "가족이랑",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "checks": [
+        {
+          "path": [
+            "graph",
+            "quests",
+            "오늘 논문테스트카페 누구랑 갔어?"
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "label": "graph quest 오늘 논문테스트카페 누구랑 갔어?",
+          "actual": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "path": [
+            "documents",
+            "quests",
+            "오늘 논문테스트카페 누구랑 갔어?"
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "label": "documents quest 오늘 논문테스트카페 누구랑 갔어?",
+          "actual": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "engine returned ok",
+          "expected": "ok",
+          "actual": "ok",
+          "passed": true
+        },
+        {
+          "label": "no engine errors",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "label": "temp inputs consumed",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        }
+      ],
+      "observation": {
+        "graph": {
+          "quests": {
+            "오늘 논문테스트카페 누구랑 갔어?": [
+              true,
+              true
+            ]
+          },
+          "objects": {
+            "coffee_cup": 1,
+            "photo_frame_friends": 1
+          },
+          "persona": {
+            "energyType": [],
+            "socialPreference": [
+              "social"
+            ],
+            "lifePattern": [],
+            "recoveryLevel": []
+          }
+        },
+        "documents": {
+          "quests": {
+            "오늘 논문테스트카페 누구랑 갔어?": [
+              true,
+              true
+            ]
+          },
+          "objects": {
+            "coffee_cup": 1,
+            "photo_frame_friends": 1
+          },
+          "zones": {
+            "coffee_cup": [
+              "desk"
+            ],
+            "photo_frame_friends": [
+              "wall"
+            ]
+          },
+          "persona": {
+            "socialPreference": [
+              "social"
+            ]
+          }
+        }
+      },
+      "elapsed_ms": 2109.8037000047043,
+      "engine_result": {
+        "status": "ok",
+        "triples": 53,
+        "new_quests": [],
+        "missing_property_warnings": []
+      },
+      "messages": [
+        {
+          "level": "WARNING",
+          "logger": "triple_validator",
+          "message": "TripleValidator: User 연결 없는 고립 노드: http://7team.dev/ontology#paper-device-01_location_1"
+        }
+      ],
+      "exception": null,
+      "passed": true,
+      "saved_documents": {
+        "quests/paper_eval": {
+          "quests": [
+            {
+              "title": "오늘 논문테스트카페 누구랑 갔어?",
+              "questType": "데이터 보완형",
+              "rewardAmount": 30,
+              "isCompleted": true,
+              "completable": false,
+              "createdAt": "",
+              "targetEntityUri": "http://7team.dev/ontology#paper-device-01_location_0",
+              "targetValue": "",
+              "completedAt": "2026-10-16T16:25:43.903752+00:00"
+            },
+            {
+              "title": "오늘 논문테스트카페 누구랑 갔어?",
+              "questType": "데이터 보완형",
+              "rewardAmount": 30,
+              "isCompleted": true,
+              "completable": false,
+              "createdAt": "",
+              "targetEntityUri": "http://7team.dev/ontology#paper-device-01_location_1",
+              "targetValue": "",
+              "completedAt": "2026-10-16T16:25:47.589747+00:00"
+            }
+          ]
+        },
+        "room_objects/paper_eval": {
+          "objects": [
+            {
+              "objectId": "PlaceHabit:cafe_coffee_cup",
+              "objectType": "coffee_cup",
+              "inferredFrom": "PlaceHabit:cafe",
+              "placementZone": "desk",
+              "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit"
+            },
+            {
+              "objectId": "Persona:social_photo_frame_friends",
+              "objectType": "photo_frame_friends",
+              "inferredFrom": "Persona:social",
+              "placementZone": "wall",
+              "inferredFromConcept": "http://7team.dev/ontology#Persona"
+            }
+          ]
+        },
+        "room_snapshots/paper_eval/snapshots/2026-10-16": {
+          "objects": [
+            {
+              "objectId": "PlaceHabit:cafe_coffee_cup",
+              "objectType": "coffee_cup",
+              "inferredFrom": "PlaceHabit:cafe",
+              "placementZone": "desk",
+              "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit"
+            },
+            {
+              "objectId": "Persona:social_photo_frame_friends",
+              "objectType": "photo_frame_friends",
+              "inferredFrom": "Persona:social",
+              "placementZone": "wall",
+              "inferredFromConcept": "http://7team.dev/ontology#Persona"
+            }
+          ],
+          "createdAt": "2026-10-16 16:25:49.003053+00:00",
+          "Date": "2026-10-16",
+          "SnapshotId": "2026-10-16"
+        },
+        "users/paper_eval": {
+          "persona": {
+            "energyType": "",
+            "socialPreference": "social",
+            "lifePattern": "",
+            "recoveryLevel": "",
+            "updatedAt": "2026-10-16T16:25:48.737052+00:00"
+          }
+        }
+      },
+      "target_status_passed": true
+    }
+  ]
+}

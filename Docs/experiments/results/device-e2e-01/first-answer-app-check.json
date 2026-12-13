@@ -1,0 +1,9 @@
+{
+  "apk_variant": "paper-evaluation-03",
+  "first_answer_entered_by_user": true,
+  "sqlite_initialization_verified": true,
+  "sync_one_triple_started": true,
+  "sync_one_triple_completed": true,
+  "completed_tab_one_question_screen": "first-answer-screen.png",
+  "raw_log_location": "Git-ignored build/device-evaluation-20261019-01/device-first-answer.log"
+}

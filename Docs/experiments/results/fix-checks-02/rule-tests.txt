@@ -1,0 +1,322 @@
+============================================================
+inference_rules.sparql 단위 테스트 (37개 규칙 전체 + Persona 엣지케이스)
+============================================================
+
+[Test P] 규칙 파서 — 44개 RULE_ID 추출 확인
+  [[92mPASS[0m] 44개 규칙 추출됨 (실제 44개)
+
+[Test 1] fatigue_risk (주말 가중치 추가)
+  [[92mPASS[0m] 주간 카페 3회 → FatigueRisk
+  [[92mPASS[0m] → RoomObject(tired_pillow) 생성
+  [[92mPASS[0m] → tired_pillow placementZone='shelf'
+  [[92mPASS[0m] 야간 카페 2회 → FatigueRisk
+  [[92mPASS[0m] 주말 카페인 점수 4.5 → FatigueRisk
+  [[92mPASS[0m] 주말 카페인 점수 6.0 → FatigueRisk
+  [[92mPASS[0m] 수면 7h → FatigueRisk 미생성 (반례)
+  [[92mPASS[0m] 주간 카페 2회 → FatigueRisk 미생성 (반례)
+  [[92mPASS[0m] 주말 카페인 점수 3.0 (< 4.5) → FatigueRisk 미생성 (반례)
+  [[92mPASS[0m] 수면 7h + 주말 카페인 점수 5.0 → FatigueRisk 미생성 (반례, 수면 충분)
+
+[Test 2] burnout_warning
+  [[92mPASS[0m] FatigueRisk + 운동퀘스트 3개 → BurnoutWarning
+  [[92mPASS[0m] → '가벼운 스트레칭 10분' 퀘스트 생성
+  [[92mPASS[0m] → '가벼운 스트레칭 10분' 퀘스트 rewardAmount=50
+  [[92mPASS[0m] FatigueRisk 없음 → BurnoutWarning 미생성 (반례)
+  [[92mPASS[0m] 운동 퀘스트 2개 → BurnoutWarning 미생성 (반례)
+
+[Test 3] sedentary_pattern
+  [[92mPASS[0m] 연속 3일 저보행 → SedentaryPattern
+  [[92mPASS[0m] → '30분 산책하기' 퀘스트 생성
+  [[92mPASS[0m] → '30분 산책하기' 퀘스트 rewardAmount=50
+  [[92mPASS[0m] → 퀘스트가 User에 연결됨
+  [[92mPASS[0m] → RoomObject(running_shoes) 생성
+  [[92mPASS[0m] → running_shoes placementZone='floor'
+  [[92mPASS[0m] 연속 5일 저보행 → SedentaryPattern
+  [[92mPASS[0m] 연속 2일 → SedentaryPattern 미생성 (반례)
+  [[92mPASS[0m] hasConsecutiveLowStepDays 없음 → SedentaryPattern 미생성 (반례)
+
+[Test 4] place_habit
+  [[92mPASS[0m] placeType=cafe 3회 → PlaceHabit
+  [[92mPASS[0m] → RoomObject objectType=coffee_cup  ↳ 실제: ['coffee_cup']
+  [[92mPASS[0m] → coffee_cup placementZone='desk'
+  [[92mPASS[0m] placeType=gym 3회 → objectType=dumbbell  ↳ 실제: ['dumbbell']
+  [[92mPASS[0m] placeType=unknown_type 3회 → objectType=generic_marker  ↳ 실제: ['generic_marker']
+  [[92mPASS[0m] inferredFrom = 'PlaceHabit:library'  ↳ 실제: ['PlaceHabit:library']
+  [[92mPASS[0m] 각기 다른 placeType 1회씩 → PlaceHabit 미생성 (반례 A)
+  [[92mPASS[0m] placeType 없는 Location 3회 → PlaceHabit 미생성 (반례 B)
+
+[Test 5] late_caffeine_sleep_quality
+  [[92mPASS[0m] 수면질 55 + 오후 카페 → '오후엔 디카페인 어때요?' 퀘스트
+  [[92mPASS[0m] → '오후엔 디카페인 어때요?' 퀘스트 rewardAmount=50
+  [[92mPASS[0m] 수면질 70 → 퀘스트 미생성 (반례)
+  [[92mPASS[0m] 오전 카페 → 퀘스트 미생성 (반례)
+
+[Test 6] 빈 노드 감지 (missing_companion / emotion / purpose / music_mood / sleep_cause / event_review)
+  [[92mPASS[0m] companion 없는 위치 → '오늘 스타벅스 누구랑 갔어?' 퀘스트
+  [[92mPASS[0m] → '오늘 스타벅스 누구랑 갔어?' 퀘스트 rewardAmount=30
+  [[92mPASS[0m] companion 있음 → 미생성 (반례)
+  [[92mPASS[0m] 같은 장소 5회 중 2회만 companion → 3개 퀘스트 생성  ↳ 실제 3개
+  [[92mPASS[0m] placeName 특수문자 포함 → CONCAT 안전 처리
+  [[92mPASS[0m] placeName 이모지 포함 → 퀘스트 생성
+  [[92mPASS[0m] companion 빈 문자열 존재 → 퀘스트 미생성 (EXISTS 로직)
+  [[92mPASS[0m] emotion 없는 Activity → '오늘 독서 어떤 기분이었어?' 퀘스트
+  [[92mPASS[0m] → '오늘 독서 어떤 기분이었어?' 퀘스트 rewardAmount=30
+  [[92mPASS[0m] emotion 있음 → 미생성 (반례)
+  [[92mPASS[0m] 같은 activityType 3회 중 1회만 emotion → GROUP BY로 퀘스트 1개  ↳ 실제 1개
+  [[92mPASS[0m] activityType 줄바꿈 포함 → CONCAT 안전 처리
+  [[92mPASS[0m] 3개 activityType → 3개 퀘스트 생성
+  [[92mPASS[0m] 3회 방문 + purpose 없음 → '도서관에 자주 가는 이유가 있어?' 퀘스트
+  [[92mPASS[0m] → '도서관에 자주 가는 이유가 있어?' 퀘스트 rewardAmount=30
+  [[92mPASS[0m] 5회 방문 중 2회 purpose 없음 → 퀘스트 생성 (EXISTS 로직)
+  [[92mPASS[0m] 정확히 3회 방문 → 퀘스트 생성 (경계 테스트)
+  [[92mPASS[0m] 2회만 방문 → 퀘스트 미생성 (반례)
+  [[92mPASS[0m] 3회 방문 모두 purpose 있음 → 퀘스트 미생성 (반례)
+  [[92mPASS[0m] mood 없는 MusicListening → '요즘 재즈 음악 자주 듣네...' 퀘스트
+  [[92mPASS[0m] → 음악 퀘스트 rewardAmount=30
+  [[92mPASS[0m] 같은 장르 4회 중 2회만 mood → GROUP BY로 퀘스트 1개  ↳ 실제 1개
+  [[92mPASS[0m] 3개 장르 각각 mood 없음 → 3개 퀘스트 생성
+  [[92mPASS[0m] 수면질 50 + cause 없음 → 수면원인 퀘스트 생성
+  [[92mPASS[0m] → 수면원인 퀘스트 rewardAmount=30
+  [[92mPASS[0m] 동일 퀘스트 중복 생성 방지 (1개 유지)  ↳ 실제 1개
+  [[92mPASS[0m] 여러 저품질 수면(50, 55) → 답변 대상별 질문 2개  ↳ 실제 2개 (deduplicate_quests 적용)
+  [[92mPASS[0m] 서로 다른 저품질 수면 3건 → 답변 대상별 질문 3개  ↳ 실제 3개 (deduplicate_quests 적용)
+  [[92mPASS[0m] 수면질 60 (경계값) → 퀘스트 미생성 (반례)
+  [[92mPASS[0m] 종료 이벤트 + review 없음 → '팀 미팅 어땠어?' 퀘스트
+  [[92mPASS[0m] → '팀 미팅 어땠어?' 퀘스트 rewardAmount=30
+  [[92mPASS[0m] 종료 이벤트 + review 있음 → 퀘스트 미생성 (반례)
+  [[92mPASS[0m] 5개 이벤트 혼합 → 종료+review없음만 퀘스트 생성  ↳ 실제 4개 (각 이벤트별 퀘스트)
+  [[92mPASS[0m] eventTitle 특수문자·이모지 → CONCAT 안전 처리
+  [[92mPASS[0m] endTime 과거 → 퀘스트 생성 (경계 테스트)
+  [[92mPASS[0m] endTime 미래 테스트 (RDFLib NOW() 함수 동작 확인)  ↳ 미래 이벤트 퀘스트 생성 여부: 1개
+
+[Test 7] indoor_day_pattern + sunny_indoor_quest
+  [[92mPASS[0m] 비 날씨 + 외출 1곳 → IndoorDayPattern
+  [[92mPASS[0m] → RoomObject(window_rain) 생성
+  [[92mPASS[0m] → window_rain placementZone='window'
+  [[92mPASS[0m] 겨울(1월) + 외출 없음 → IndoorDayPattern
+  [[92mPASS[0m] 맑은 날 + 외출 3곳 → IndoorDayPattern 미생성 (반례)
+  [[92mPASS[0m] IndoorDayPattern + 맑은 날씨 → 산책 강화 퀘스트
+  [[92mPASS[0m] → 산책 강화 퀘스트 rewardAmount=50
+  [[92mPASS[0m] IndoorDayPattern 없음 → 퀘스트 미생성 (반례)
+
+[Test 8/9] routine_detection + music_mood
+  [[92mPASS[0m] 같은 시간대(9시) 일정 3회 → Routine
+  [[92mPASS[0m] → RoomObject(alarm_clock) 생성
+  [[92mPASS[0m] → alarm_clock placementZone='desk'
+  [[92mPASS[0m] 각기 다른 시간대 1회씩 → Routine 미생성 (반례)
+  [[92mPASS[0m] 재즈 130분 청취 → MusicMood
+  [[92mPASS[0m] → RoomObject(music_speaker) 생성
+  [[92mPASS[0m] → music_speaker placementZone='shelf'
+  [[92mPASS[0m] 60분 청취 → MusicMood 미생성 (반례)
+
+[Test 10-13] 다단계 인과 추론 체인
+  [[92mPASS[0m] Rule 10: 오후 카페 + 수면질 45 → SleepQualityImpaired
+  [[92mPASS[0m] Rule 11: SleepQualityImpaired + 운동없음 → ExerciseSkipped
+  [[92mPASS[0m] Rule 11 단독 실행(선행 상태 없음) → ExerciseSkipped 미생성 (순서 의존)
+  [[92mPASS[0m] Rule 12: ExerciseSkipped + 저보행 3일 → WeeklyActivityLow
+  [[92mPASS[0m] Rule 13: WeeklyActivityLow → BurnoutWarning
+  [[92mPASS[0m] → 활동량 감소 퀘스트 생성
+  [[92mPASS[0m] → 활동량 감소 퀘스트 rewardAmount=50
+  --- 전체 체인 순서 실행 ---
+  [[92mPASS[0m] 전체 체인 10→11→12→13 순서 실행 → 4단계 모두 발동
+
+[Test P1-P6] 페르소나 자동 생성 규칙
+  [[92mPASS[0m] P1: 7000보 이상 4일 → Persona(energyType=active)
+  [[92mPASS[0m] P1: → RoomObject(sports_trophy) 생성
+  [[92mPASS[0m] P1: → sports_trophy placementZone='shelf'
+  [[92mPASS[0m] P1: 3일만 → Persona 미생성 (반례)
+  [[92mPASS[0m] P2: IndoorDayPattern → Persona(energyType=indoor)
+  [[92mPASS[0m] P2: → RoomObject(cozy_blanket) 생성
+  [[92mPASS[0m] P2: → cozy_blanket placementZone='floor'
+  [[92mPASS[0m] P2: IndoorDayPattern 없음 → Persona 미생성 (반례)
+  [[92mPASS[0m] P3: companion 방문 3회 → Persona(socialPreference=social)
+  [[92mPASS[0m] P3: → RoomObject(photo_frame_friends) 생성
+  [[92mPASS[0m] P3: → photo_frame_friends placementZone='wall'
+  [[92mPASS[0m] P3: companion 방문 2회 → Persona 미생성 (반례)
+  [[92mPASS[0m] P4: 혼자 방문 80% (4/5) → Persona(socialPreference=solitary)
+  [[92mPASS[0m] P4: → RoomObject(single_chair) 생성
+  [[92mPASS[0m] P4: → single_chair placementZone='floor'
+  [[92mPASS[0m] P4: 혼자 방문 40% (2/5) → Persona 미생성 (반례)
+  [[92mPASS[0m] P5: Routine 2개 → Persona(lifePattern=routine)
+  [[92mPASS[0m] P5: → RoomObject(organized_shelf) 생성
+  [[92mPASS[0m] P5: → organized_shelf placementZone='wall'
+  [[92mPASS[0m] P5: Routine 1개 → Persona 미생성 (반례)
+  [[92mPASS[0m] P6: 23시+ 방문 3회 → Persona(lifePattern=night_owl)
+  [[92mPASS[0m] P6: → RoomObject(moon_lamp) 생성
+  [[92mPASS[0m] P6: → moon_lamp placementZone='ceiling'
+  [[92mPASS[0m] P6: 오전 방문만 → Persona 미생성 (반례)
+
+[Test P1-P6 Edge] 페르소나 규칙 엣지케이스 14개
+  [[92mPASS[0m] P1-E1: 정확히 7000보 4일 → Persona(active) 발동 (경계값 포함)
+  [[92mPASS[0m] P1-E2: 6999보 4일 → Persona 미발동 (경계값 미만, 반례)
+  [[92mPASS[0m] P1-E3: 7000보 이상 3일 + 미만 2일 → Persona 미발동 (충족일수 3 < 4, 반례)
+  [[92mPASS[0m] P4-E1 (#183): 70% solo + companion 3회 → social만 발동, solitary 미발동 (상호배타)
+  [[92mPASS[0m] P4-E2: 혼자 방문 69% (69/100) → Persona 미발동 (경계값 미만, 반례)
+  [[92mPASS[0m] P4-E2: → RoomObject 미생성 (Persona 미발동 시)
+  [[92mPASS[0m] P4-E3: 방문 기록 없음 → Persona 미발동 (0 나누기 방지, 반례)
+  [[92mPASS[0m] P6-E1: 정확히 23:00 방문 3회 → Persona(night_owl) 발동 (h=23 경계값)
+  [[92mPASS[0m] P6-E1: → RoomObject(moon_lamp) 생성
+  [[92mPASS[0m] P6-E2: 22:59 방문 3회 → Persona 미발동 (h=22 < 23, 반례)
+  [[92mPASS[0m] P6-E3: 새벽 01:00 방문 3회 → Persona(night_owl) 발동 (h=1 < 2 조건)
+  [[92mPASS[0m] P6-E4: 23시 2회 + 01시 1회 → Persona(night_owl) 발동 (혼합 시간대)
+  [[92mPASS[0m] P6-E5: 쿼리 실행됨 — h=2 조건 불충족으로 매칭 0건  ↳ matched=0
+  [[92mPASS[0m] P6-E5: 새벽 02:00 방문 3회 → 트리플 추가 없음 (added == 0, 반례)  ↳ added=0
+  [[92mPASS[0m] P6-E5: 새벽 02:00 방문 3회 → Persona 미발동 (h=2, h<2 조건 불충족, 반례)
+  [[92mPASS[0m] Composite-1: P1+P3 동시 발동 → Persona 노드 2개 생성  ↳ 실제 Persona 노드 수: 2
+  [[92mPASS[0m] Composite-1: energyType=active AND socialPreference=social 모두 존재  ↳ active=True, social=True
+  [[92mPASS[0m] Composite-2: P2(indoor) + P4(solitary) 동시 발동 → 두 속성 모두 존재  ↳ indoor=True, solitary=True
+  [[92mPASS[0m] Composite-3: P1+P2 동시 발동 → sports_trophy 생성  ↳ 실제: {'cozy_blanket', 'sports_trophy'}
+  [[92mPASS[0m] Composite-3: P1+P2 동시 발동 → cozy_blanket 생성  ↳ 실제: {'cozy_blanket', 'sports_trophy'}
+  총 20개 테스트 실행
+
+[Test 26-28] Spotify 음악 청취 패턴 기반 감정 상태 추론
+  [[92mPASS[0m] 클래식 230분 청취 → FocusMode
+  [[92mPASS[0m] → RoomObject(desk_light_bright) 생성
+  [[92mPASS[0m] → desk_light_bright placementZone='desk'
+  [[92mPASS[0m] Lo-fi 200분 청취 → FocusMode
+  [[92mPASS[0m] 클래식 150분 → FocusMode 미생성 (반례)
+  [[92mPASS[0m] 팝 300분 → FocusMode 미생성 (반례, 장르 불일치)
+  [[92mPASS[0m] 야간 메탈 청취 → StressIndicator
+  [[92mPASS[0m] → '오늘 힘든 일 있었어?' 퀘스트 생성
+  [[92mPASS[0m] → '오늘 힘든 일 있었어?' 퀘스트 rewardAmount=30
+  [[92mPASS[0m] → RoomObject(stress_ball) 생성
+  [[92mPASS[0m] → stress_ball placementZone='desk'
+  [[92mPASS[0m] 22시 록 청취 → StressIndicator
+  [[92mPASS[0m] 주간 메탈 → StressIndicator 미생성 (반례)
+  [[92mPASS[0m] 야간 재즈 → StressIndicator 미생성 (반례, 장르 불일치)
+  [[92mPASS[0m] 동일 퀘스트 중복 생성 방지 (1개 유지)  ↳ 실제 1개
+  [[92mPASS[0m] 댄스 + 외출 같은 날 → SocialActivity
+  [[92mPASS[0m] → RoomObject(party_light) 생성
+  [[92mPASS[0m] → party_light placementZone='ceiling'
+  [[92mPASS[0m] 팝 + 카페 같은 날 → SocialActivity
+  [[92mPASS[0m] 댄스만 있음 → SocialActivity 미생성 (반례)
+  [[92mPASS[0m] 댄스 + 집 방문 → SocialActivity 미생성 (반례, 외출 아님)
+  [[92mPASS[0m] 댄스 + 외출 다른 날 → SocialActivity 미생성 (반례)
+  [[92mPASS[0m] 클래식 + 외출 같은 날 → SocialActivity 미생성 (반례, 장르 불일치)
+  [[92mPASS[0m] 댄스 14:00 + 외출 16:00 (2시간 차이) → SocialActivity (시간 근접 OK)
+  [[92mPASS[0m] 팝 10:00 + 외출 22:00 (12시간 차이) → SocialActivity 미생성 (반례, 시간 차이 초과)
+  [[92mPASS[0m] 댄스 20:00 + 외출 22:30 (2.5시간 차이) → SocialActivity (경계 테스트)
+  [[92mPASS[0m] 팝 10:00 + 외출 13:30 (3.5시간 차이) → SocialActivity 미생성 (반례, 경계 초과)
+  [[92mPASS[0m] k-pop + 외출 → SocialActivity
+  [[92mPASS[0m] k-pop → party_light(ceiling) 생성
+  [[92mPASS[0m] ballads 200분 → FocusMode
+  [[92mPASS[0m] ballads → desk_light_bright(desk) 생성
+  [[92mPASS[0m] vocaloid 야간 → StressIndicator
+  [[92mPASS[0m] vocaloid → stress_ball(desk) 생성
+
+[Test 29] schedule_overload — 일정 과부하 감지
+  [[92mPASS[0m] 같은 날 CalendarEvent 5개 → ScheduleOverload
+  [[92mPASS[0m] → 휴식 권장 퀘스트 생성
+  [[92mPASS[0m] → 휴식 권장 퀘스트 rewardAmount=50
+  [[92mPASS[0m] → RoomObject(calendar_wall) 생성
+  [[92mPASS[0m] → calendar_wall placementZone='wall'
+  [[92mPASS[0m] 같은 날 CalendarEvent 7개 → ScheduleOverload
+  [[92mPASS[0m] 같은 날 CalendarEvent 4개 → ScheduleOverload 미생성 (반례)
+  [[92mPASS[0m] 서로 다른 날에 CalendarEvent 1개씩 5일 → ScheduleOverload 미생성 (반례)
+  [[92mPASS[0m] xsd:date 타입(T 없음) CalendarEvent 5개 → ScheduleOverload 미생성 (엣지케이스)
+
+[Test 30] high_resting_hr_stress — 안정시 심박 스트레스 감지
+  [[92mPASS[0m] bpm=95 → HighRestingHR 상태 부여
+  [[92mPASS[0m] → 휴식 권장 퀘스트 생성
+  [[92mPASS[0m] → stress_ball RoomObject 생성
+  [[92mPASS[0m] → stress_ball inferredFrom='HighRestingHR'
+  [[92mPASS[0m] → stress_ball placementZone='desk'
+  [[92mPASS[0m] bpm=92 + stepCount=9000 → HighRestingHR 미생성 (운동 예외)
+  [[92mPASS[0m] bpm=75 → HighRestingHR 미생성
+
+[Test P7] recovery_deficit_persona — HRV 회복 부족 페르소나 감지
+  [[92mPASS[0m] rmssd=15 → Persona 노드 생성
+  [[92mPASS[0m] → recoveryLevel='deficit'
+  [[92mPASS[0m] → meditation_cushion RoomObject 생성
+  [[92mPASS[0m] → meditation_cushion placementZone='floor'
+  [[92mPASS[0m] → meditation_cushion inferredFrom='Persona:recovery_deficit'
+  [[92mPASS[0m] rmssd=19.9 (경계-1) → Persona 생성
+  [[92mPASS[0m] rmssd=25.0 → Persona(deficit) 미생성
+
+[Test C1] complete_missing_companion — 동행자 입력 시 퀘스트 자동 완료
+  [[92mPASS[0m] missing_companion → Quest 생성됨
+  [[92mPASS[0m] companion 추가 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+  [[92mPASS[0m] companion 없으면 isCompleted=True 미발동
+
+[Test C2] complete_missing_emotion — 감정 입력 시 퀘스트 자동 완료
+  [[92mPASS[0m] missing_emotion → Quest 생성됨
+  [[92mPASS[0m] emotion 추가 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+
+[Test C3] complete_missing_purpose — 방문 목적 입력 시 퀘스트 자동 완료
+  [[92mPASS[0m] missing_purpose → Quest 생성됨
+  [[92mPASS[0m] purpose 추가 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+
+[Test C4] complete_missing_music_mood — 음악 무드 입력 시 퀘스트 자동 완료
+  [[92mPASS[0m] missing_music_mood → Quest 생성됨
+  [[92mPASS[0m] mood 추가 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+
+[Test C5] complete_missing_sleep_cause — 수면 원인 입력 시 퀘스트 자동 완료
+  [[92mPASS[0m] missing_sleep_cause → Quest 생성됨
+  [[92mPASS[0m] cause 추가 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+
+[Test C6] complete_missing_event_review — 일정 후기 입력 시 퀘스트 자동 완료
+  [[92mPASS[0m] missing_event_review → Quest 생성됨
+  [[92mPASS[0m] review 추가 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+
+[Test A2-1] complete_sedentary_pattern — StepCount >= 6000 시 산책 퀘스트 자동 완료
+  [[92mPASS[0m] sedentary_pattern → '30분 산책하기' Quest 생성됨
+  [[92mPASS[0m] StepCount >= 6000 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+  [[92mPASS[0m] StepCount < 6000 → isCompleted=True 미발동
+
+[Test A2-2] complete_exercise_quest — 같은 날 StepCount >= 8000 시 운동 퀘스트 자동 완료
+  [[92mPASS[0m] exercise_quest_generation → 운동 Quest 생성됨
+  [[92mPASS[0m] 같은 날 StepCount >= 8000 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+
+[Test A2-3] complete_causal_burnout — StepCount >= 6000 시 번아웃 체인 퀘스트 자동 완료
+  [[92mPASS[0m] causal_burnout_from_chain → Quest 생성됨
+  [[92mPASS[0m] StepCount >= 6000 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+
+[Test A2-4] complete_sunny_indoor_quest — 날씨 맑음 + StepCount >= 5000 시 자동 완료
+  [[92mPASS[0m] sunny_indoor_quest → Quest 생성됨
+  [[92mPASS[0m] 맑음 + StepCount >= 5000 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+  [[92mPASS[0m] StepCount < 5000 → isCompleted=True 미발동
+
+[Test A2-5] complete_high_resting_hr — bpm 정상화(< 90) 시 심박 퀘스트 자동 완료
+  [[92mPASS[0m] high_resting_hr_stress → Quest 생성됨
+  [[92mPASS[0m] bpm < 90 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+
+[Test C7] complete_stress_reason — prod:reason 입력 시 스트레스 퀘스트 자동 완료
+  [[92mPASS[0m] stress_music_pattern → Quest 생성됨
+  [[92mPASS[0m] quest.targetEntity → MusicListening 노드 연결됨
+  [[92mPASS[0m] prod:reason 추가 → isCompleted=True
+  [[92mPASS[0m] completedAt 설정됨
+  [[92mPASS[0m] reason 없으면 isCompleted=True 미발동
+
+[Test Edge] 빈 그래프 — 모든 규칙 추론 결과 없어야 함
+  [[92mPASS[0m] 빈 그래프 → 모든 규칙 트리플 추가 없음  ↳ 추가된 트리플: 0개
+
+[Test E61] 다중 규칙 중복 Quest 제거 — fatigue_risk + burnout_warning 시뮬레이션
+  [[92mPASS[0m] 중복 제거 전 Quest 수 == 2  ↳ 실제 2개
+  [[92mPASS[0m] deduplicate_quests 제거 수 == 1  ↳ 실제 1개
+  [[92mPASS[0m] 중복 제거 후 Quest 수 == 1  ↳ 실제 1개
+  [[92mPASS[0m] 남은 Quest title == '가벼운 스트레칭 10분'  ↳ 실제 title: 가벼운 스트레칭 10분
+
+[Test BUG-1] Persona 노드 누적 방지
+  [[92mPASS[0m] 1사이클: Persona 노드 1개 이상 생성
+  [[92mPASS[0m] 정리 후 Persona 노드 0개
+  [[92mPASS[0m] 2사이클: 누적 없이 1개 유지 (실제=1)
+
+[Test BUG-2] 빈 title Quest 정리
+  [[92mPASS[0m] 정리 전 빈 title Quest 존재
+  [[92mPASS[0m] 그래프 정리 후 Quest 0개
+  [[92mPASS[0m] payload 가드: 빈/None title 제외, 유효 Quest만 통과
+
+============================================================
+결과: 35/35 테스트 그룹 통과
+모든 테스트 통과

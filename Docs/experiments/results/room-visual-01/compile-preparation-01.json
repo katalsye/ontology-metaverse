@@ -1,0 +1,10 @@
+{
+  "scope": "C# compilation only; no Unity Editor execution, scene rendering, APK build or device test",
+  "checks": [
+    {
+      "name": "runtime-editor",
+      "exit_code": 1,
+      "passed": false
+    }
+  ]
+}

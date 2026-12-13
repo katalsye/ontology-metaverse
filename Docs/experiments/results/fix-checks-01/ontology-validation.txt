@@ -1,0 +1,228 @@
+============================================================
+validate_ontology.py — 온톨로지 무결성 검증
+============================================================
+
+[0] core.ttl 파싱
+  [OK  ] 파싱 성공 — 777 트리플
+
+[1] core.ttl 클래스 존재 확인
+  [OK  ] User
+  [OK  ] SleepData
+  [OK  ] StepCount
+  [OK  ] AppUsage
+  [OK  ] GalleryPhoto
+  [OK  ] Location
+  [OK  ] Activity
+  [OK  ] Quest
+  [OK  ] Reward
+  [OK  ] Persona
+  [OK  ] RoomObject
+  [OK  ] FatigueRisk
+  [OK  ] BurnoutWarning
+  [OK  ] SedentaryPattern
+  [OK  ] PlaceHabit
+  [OK  ] MusicListening
+  [OK  ] CalendarEvent
+  [OK  ] Weather
+  [OK  ] IndoorDayPattern
+  [OK  ] Routine
+  [OK  ] MusicMood
+  [OK  ] SleepQualityImpaired
+  [OK  ] ExerciseSkipped
+  [OK  ] WeeklyActivityLow
+  [OK  ] FocusMode
+  [OK  ] StressIndicator
+  [OK  ] SocialActivity
+  [OK  ] ScheduleOverload
+
+[2] core.ttl 속성 존재 확인
+  [OK  ] uid
+  [OK  ] name
+  [OK  ] duration
+  [OK  ] quality
+  [OK  ] count
+  [OK  ] date
+  [OK  ] appName
+  [OK  ] usageDuration
+  [OK  ] placeName
+  [OK  ] visitCount
+  [OK  ] activityType
+  [OK  ] title
+  [OK  ] questType
+  [OK  ] isCompleted
+  [OK  ] amount
+  [OK  ] rewardType
+  [OK  ] energyType
+  [OK  ] objectType
+  [OK  ] hasSleepData
+  [OK  ] hasStepCount
+  [OK  ] receivesQuest
+  [OK  ] gives
+  [OK  ] trackName
+  [OK  ] artist
+  [OK  ] genre
+  [OK  ] playedAt
+  [OK  ] listenDuration
+  [OK  ] eventTitle
+  [OK  ] startTime
+  [OK  ] endTime
+  [OK  ] isRecurring
+  [OK  ] temperature
+  [OK  ] condition
+  [OK  ] humidity
+  [OK  ] recordedAt
+  [OK  ] listensTo
+  [OK  ] hasCalendarEvent
+  [OK  ] hasWeather
+  [OK  ] emotion
+  [OK  ] purpose
+  [OK  ] mood
+  [OK  ] cause
+  [OK  ] review
+  [OK  ] hasConsecutiveLowStepDays
+  [OK  ] placeType
+  [OK  ] placementZone
+  [OK  ] rewardAmount
+
+[3] owl:disjointWith 선언 확인
+  [OK  ] SleepData ↔ StepCount
+  [OK  ] Quest ↔ Reward
+  [OK  ] FatigueRisk ↔ BurnoutWarning
+  [OK  ] CalendarEvent ↔ MusicListening
+  [OK  ] FocusMode ↔ StressIndicator
+  [OK  ] FocusMode ↔ SocialActivity
+  [OK  ] StressIndicator ↔ SocialActivity
+
+[4] owl:minCardinality ≥ 1 확인
+  [OK  ] User.uid
+  [OK  ] Quest.title
+  [OK  ] SleepData.duration
+  [OK  ] StepCount.count
+  [OK  ] AppUsage.appName
+  [OK  ] AppUsage.usageDuration
+  [OK  ] MusicListening.listenDuration
+  [OK  ] CalendarEvent.startTime
+  [OK  ] Location.placeName
+  [OK  ] Weather.recordedAt
+
+[5] 데이터 범위 제약(owl:withRestrictions) 확인
+  [OK  ] SleepData.duration
+  [OK  ] SleepData.quality
+  [OK  ] SleepData.deepSleepRatio
+  [OK  ] StepCount.count
+  [OK  ] Weather.temperature
+  [OK  ] Weather.humidity
+  [OK  ] Location.visitCount
+  [OK  ] AppUsage.usageDuration
+  [OK  ] Quest.rewardAmount
+  [OK  ] Reward.amount
+  [OK  ] GalleryPhoto.latitude
+  [OK  ] GalleryPhoto.longitude
+  [OK  ] Location.latitude
+  [OK  ] Location.longitude
+  [OK  ] MusicListening.listenDuration
+
+[6] rdfs:domain owl:unionOf 멤버 확인
+  [OK  ] latitude — rdfs:domain 선언 존재
+  [OK  ] latitude — domain이 owl:unionOf 사용
+  [OK  ] latitude — unionOf 멤버에 prod:GalleryPhoto 포함
+  [OK  ] latitude — unionOf 멤버에 prod:Location 포함
+  [OK  ] longitude — rdfs:domain 선언 존재
+  [OK  ] longitude — domain이 owl:unionOf 사용
+  [OK  ] longitude — unionOf 멤버에 prod:GalleryPhoto 포함
+  [OK  ] longitude — unionOf 멤버에 prod:Location 포함
+  [OK  ] placeType — rdfs:domain 선언 존재
+  [OK  ] placeType — domain이 owl:unionOf 사용
+  [OK  ] placeType — unionOf 멤버에 prod:GalleryPhoto 포함
+  [OK  ] placeType — unionOf 멤버에 prod:Location 포함
+
+[7] SPARQL 규칙 ID 존재 확인 (inference_rules.sparql 로드 완료)
+  [OK  ] fatigue_risk
+  [OK  ] burnout_warning
+  [OK  ] sedentary_pattern
+  [OK  ] place_habit
+  [OK  ] late_caffeine_sleep_quality
+  [OK  ] missing_companion
+  [OK  ] indoor_day_pattern
+  [OK  ] routine_detection
+  [OK  ] music_mood
+  [OK  ] missing_emotion
+  [OK  ] missing_purpose
+  [OK  ] missing_music_mood
+  [OK  ] missing_sleep_cause
+  [OK  ] missing_event_review
+  [OK  ] sunny_indoor_quest
+  [OK  ] causal_sleep_impaired
+  [OK  ] causal_exercise_skipped
+  [OK  ] causal_weekly_activity_low
+  [OK  ] causal_burnout_from_chain
+  [OK  ] persona_active
+  [OK  ] persona_indoor
+  [OK  ] persona_social
+  [OK  ] persona_solitary
+  [OK  ] persona_routine
+  [OK  ] persona_night_owl
+  [OK  ] focus_music_pattern
+  [OK  ] stress_music_pattern
+  [OK  ] social_music_pattern
+  [OK  ] schedule_overload
+  [OK  ] high_resting_hr_stress
+  [OK  ] recovery_deficit_persona
+  [OK  ] complete_missing_companion
+  [OK  ] complete_missing_emotion
+  [OK  ] complete_missing_purpose
+  [OK  ] complete_missing_music_mood
+  [OK  ] complete_missing_sleep_cause
+  [OK  ] complete_missing_event_review
+
+[8] SPARQL CONSTRUCT 블록 파싱 확인
+  [OK  ] fatigue_risk — CONSTRUCT 실행 OK
+  [OK  ] burnout_warning — CONSTRUCT 실행 OK
+  [OK  ] sedentary_pattern — CONSTRUCT 실행 OK
+  [OK  ] exercise_quest_generation — CONSTRUCT 실행 OK
+  [OK  ] place_habit — CONSTRUCT 실행 OK
+  [OK  ] late_caffeine_sleep_quality — CONSTRUCT 실행 OK
+  [OK  ] missing_companion — CONSTRUCT 실행 OK
+  [OK  ] missing_emotion — CONSTRUCT 실행 OK
+  [OK  ] missing_purpose — CONSTRUCT 실행 OK
+  [OK  ] missing_music_mood — CONSTRUCT 실행 OK
+  [OK  ] missing_sleep_cause — CONSTRUCT 실행 OK
+  [OK  ] missing_event_review — CONSTRUCT 실행 OK
+  [OK  ] complete_missing_companion — CONSTRUCT 실행 OK
+  [OK  ] complete_missing_emotion — CONSTRUCT 실행 OK
+  [OK  ] complete_missing_purpose — CONSTRUCT 실행 OK
+  [OK  ] complete_missing_music_mood — CONSTRUCT 실행 OK
+  [OK  ] complete_missing_sleep_cause — CONSTRUCT 실행 OK
+  [OK  ] complete_missing_event_review — CONSTRUCT 실행 OK
+  [OK  ] indoor_day_pattern — CONSTRUCT 실행 OK
+  [OK  ] sunny_indoor_quest — CONSTRUCT 실행 OK
+  [OK  ] routine_detection — CONSTRUCT 실행 OK
+  [OK  ] music_mood — CONSTRUCT 실행 OK
+  [OK  ] causal_sleep_impaired — CONSTRUCT 실행 OK
+  [OK  ] causal_exercise_skipped — CONSTRUCT 실행 OK
+  [OK  ] causal_weekly_activity_low — CONSTRUCT 실행 OK
+  [OK  ] causal_burnout_from_chain — CONSTRUCT 실행 OK
+  [OK  ] persona_active — CONSTRUCT 실행 OK
+  [OK  ] persona_indoor — CONSTRUCT 실행 OK
+  [OK  ] persona_social — CONSTRUCT 실행 OK
+  [OK  ] persona_solitary — CONSTRUCT 실행 OK
+  [OK  ] persona_routine — CONSTRUCT 실행 OK
+  [OK  ] persona_night_owl — CONSTRUCT 실행 OK
+  [OK  ] focus_music_pattern — CONSTRUCT 실행 OK
+  [OK  ] stress_music_pattern — CONSTRUCT 실행 OK
+  [OK  ] social_music_pattern — CONSTRUCT 실행 OK
+  [OK  ] schedule_overload — CONSTRUCT 실행 OK
+  [OK  ] high_resting_hr_stress — CONSTRUCT 실행 OK
+  [OK  ] recovery_deficit_persona — CONSTRUCT 실행 OK
+  [OK  ] complete_sedentary_pattern — CONSTRUCT 실행 OK
+  [OK  ] complete_exercise_quest — CONSTRUCT 실행 OK
+  [OK  ] complete_causal_burnout — CONSTRUCT 실행 OK
+  [OK  ] complete_sunny_indoor_quest — CONSTRUCT 실행 OK
+  [OK  ] complete_high_resting_hr — CONSTRUCT 실행 OK
+  [OK  ] complete_stress_reason — CONSTRUCT 실행 OK
+
+[9] MIN_CARDINALITY_1 ↔ REQUIRED_PROPERTY_MAP 동기화 확인
+  [OK  ] MIN_CARDINALITY_1 ↔ REQUIRED_PROPERTY_MAP 동기화
+
+============================================================
+결과: 모든 검사 통과

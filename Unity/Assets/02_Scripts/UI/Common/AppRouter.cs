@@ -20,6 +20,11 @@ public static class AppRouter
         else if (setupComplete)
             EntryScreen = "login";
         else
+#if PAPER_EVALUATION
+            // Synthetic-triple evaluation does not require a multi-GB model download.
+            EntryScreen = "login";
+#else
             EntryScreen = "onboarding";
+#endif
     }
 }

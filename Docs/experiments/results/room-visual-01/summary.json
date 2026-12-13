@@ -1,0 +1,49 @@
+{
+  "date_kst": "2026-10-19",
+  "scope": "One account, one synthetic case, one Android phone: post-answer room display, desk placement and scene reentry verified in APK7",
+  "unity_tests": {
+    "result": "Passed",
+    "total": "49",
+    "passed": "49",
+    "failed": "0"
+  },
+  "unity_exit_code": 0,
+  "rules_tests": {
+    "passed": 53,
+    "total": 53
+  },
+  "rules_deployed_and_source_verified": true,
+  "apk4_build": "Succeeded",
+  "apk4_installed": true,
+  "physical_room_display_verified": true,
+  "source_sha256": {
+    "Unity\\Assets\\02_Scripts\\3D\\Core\\RoomDataManager.cs": "4e7e93ed6edb3d1b986c6b3b591c3780c0215ccb85754ccc3631bfd2f440ab29",
+    "Unity\\Assets\\02_Scripts\\Firebase\\Manager\\RoomObjectManager.cs": "cf939e07749c5a9f56696468bbc61fdb586d31060555ae66f34c048efb7d24b1",
+    "Unity\\Assets\\01_Scenes\\3DRoomScene.unity": "cb50281b48e8cf34cb17e6d7d818781b45bc91531c0582a3208576fc883f77f6",
+    "Unity\\Assets\\Tests\\Editor\\RoomVisualizationTests.cs": "94d58eb6a792bbe7a6e22bae9b3ec011e2ed9ef1bae62fdddfecd4021fdaf3cb",
+    "firestore.rules": "febb90f247d4d6bf2e4c3780efecd4d8ff332a9bf0925dc7a953d24a5697babb",
+    "Unity\\Assets\\02_Scripts\\3D\\Ontology\\OntologySpawnManager.cs": "94d6a54d107750e18311b6343b5ed798c111932e4577d58f83b2572baf3fd5db",
+    "Unity\\Assets\\02_Scripts\\3D\\Furniture\\RoomFurnitureCustomizer.cs": "26e3227e9c4455f0efe572264b21ef88b3f58a4dfc05c8038051107705cd141b"
+  },
+  "apk4_bytes": 240115871,
+  "apk4_sha256": "957fb11e5a9b0f7b6220d2f7399b6f6701e4f17969bed3fe358a7d13c4427224",
+  "installation_blocker": null,
+  "unity_generated_files_cleanup": "Completed after verifying and removing a stale, empty index.lock with no running git process",
+  "table_surface_placement_verified": true,
+  "table_surface_geometry_verified": true,
+  "latest_surface_fix_validation": "Passed: actual APK7 overview and desk close-up inspected; room reentry and completed quests retained; no collected permission/SQLite/fatal/null-reference errors",
+  "unity_tests_evidence": "unity-tests-09.xml",
+  "apk6_build": "Succeeded",
+  "apk6_bytes": 240119109,
+  "apk6_sha256": "45d5d8c16d373b4a2f57f1d6b46a1e35cc977722f5f29f49fdb01d102437bb57",
+  "apk6_installed": true,
+  "apk7_build": "Succeeded",
+  "apk7_bytes": 240117667,
+  "apk7_sha256": "c675d9e9f5287bfb6763c25de162a464c011ee7cdd33194491a87a3cb7b52b7a",
+  "apk7_installed": true,
+  "scene_reentry_verified": true,
+  "completed_quest_items_visible": 2,
+  "physical_skin_variants_checked": 1,
+  "editor_skin_variants_checked": 3,
+  "current_device_evidence": "device-runtime-check-apk7.json"
+}

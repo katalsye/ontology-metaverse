@@ -1,0 +1,40 @@
+{
+  "stage": 1,
+  "passed": true,
+  "scope": "live cloud inference; Android SQLite failure blocks answer stages",
+  "questions": [
+    {
+      "title": "오늘 논문테스트카페 누구랑 갔어?",
+      "completedAt": "",
+      "targetValue": "",
+      "questType": "데이터 보완형",
+      "isCompleted": false,
+      "completable": false,
+      "targetEntityUri": "http://7team.dev/ontology#paper-device-20261019-01_location_0",
+      "rewardAmount": 30,
+      "createdAt": ""
+    },
+    {
+      "title": "오늘 논문테스트카페 누구랑 갔어?",
+      "completedAt": "",
+      "targetValue": "",
+      "questType": "데이터 보완형",
+      "isCompleted": false,
+      "completable": false,
+      "targetEntityUri": "http://7team.dev/ontology#paper-device-20261019-01_location_1",
+      "rewardAmount": 30,
+      "createdAt": ""
+    }
+  ],
+  "objects": [
+    {
+      "objectType": "coffee_cup",
+      "placementZone": "desk",
+      "objectId": "PlaceHabit:cafe_coffee_cup",
+      "inferredFrom": "PlaceHabit:cafe",
+      "inferredFromConcept": "http://7team.dev/ontology#PlaceHabit"
+    }
+  ],
+  "pending": 0,
+  "graph_triples": 39
+}

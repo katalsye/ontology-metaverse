@@ -119,6 +119,15 @@ namespace OntologyMetaverse.DataCollection
 
         private IEnumerator Start()
         {
+#if PAPER_EVALUATION
+            // Synthetic-triple validation must not prompt for or collect personal sensor data.
+            Debug.Log("[PaperEvaluation] Automatic sensor collection disabled.");
+            var sqlite = OntologyMetaverse.DataCollection.SQLite.SQLiteManager.Instance.Connection;
+            if (sqlite.ExecuteScalar<int>("SELECT 1") != 1)
+                throw new System.InvalidOperationException("SQLite startup verification failed");
+            Debug.Log("[PaperEvaluation] SQLite connection verified on device.");
+            yield break;
+#else
             if (!autoRunOnStart)
             {
                 Debug.Log("[BatchScheduler] autoRunOnStart=false → 수동 호출 대기");
@@ -185,6 +194,7 @@ namespace OntologyMetaverse.DataCollection
             StartCoroutine(BatchLoop());
 
             Debug.Log($"[BatchScheduler] 루프 진입. 수집 주기={collectionIntervalSeconds}s, batch 주기={batchIntervalSeconds}s");
+#endif
         }
 
         private IEnumerator CollectionLoop()

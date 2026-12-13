@@ -1,0 +1,17 @@
+{
+  "build_date_kst": "2026-10-19",
+  "unity_version": "6000.3.10f1",
+  "result": "Succeeded",
+  "unity_exit_code": 0,
+  "build_errors": 0,
+  "apk_path": "Unity/Builds/paper-evaluation-03/MindRoom-paper.apk",
+  "apk_bytes": 219664529,
+  "apk_sha256": "96efd98906822428d0e315946b6aadceb0a85a841b6e47f2787eafca3d09e92a",
+  "signing_sha1": "52:85:21:06:CC:32:B7:89:BE:3F:75:7B:D7:7A:A4:23:71:6E:08:60",
+  "signature_verified": true,
+  "android_sqlite_native_library_in_apk": true,
+  "native_entry": "lib/arm64-v8a/libe_sqlite3.so",
+  "installation": "Success",
+  "runtime_sqlite_verification": "passed_on_physical_SM-S901N",
+  "launch_status": "ok"
+}

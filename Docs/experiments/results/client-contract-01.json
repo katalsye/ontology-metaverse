@@ -1,0 +1,33 @@
+{
+  "passed": false,
+  "stages": 105,
+  "quests": 144,
+  "objects": 78,
+  "expectedChecks": 108,
+  "failures": [
+    "A01/1/2: quest round-trip mismatch: completedAt",
+    "A01/2/2: quest round-trip mismatch: completedAt",
+    "A01/3/2: quest round-trip mismatch: completedAt",
+    "A03/1/2: quest round-trip mismatch: completedAt",
+    "A03/1/3: quest round-trip mismatch: completedAt",
+    "A03/2/2: quest round-trip mismatch: completedAt",
+    "A03/2/3: quest round-trip mismatch: completedAt",
+    "A03/3/2: quest round-trip mismatch: completedAt",
+    "A03/3/3: quest round-trip mismatch: completedAt",
+    "A05/1/2: quest round-trip mismatch: completedAt",
+    "A05/2/2: quest round-trip mismatch: completedAt",
+    "A05/3/2: quest round-trip mismatch: completedAt",
+    "R05/1/2: quest round-trip mismatch: completedAt",
+    "R05/2/2: quest round-trip mismatch: completedAt",
+    "R05/3/2: quest round-trip mismatch: completedAt"
+  ],
+  "input": "C:\\ontology-metaverse\\Docs\\experiments\\results\\fixed-02\\runs.json",
+  "inputSha256": "b92864bf8c972e33fced67e9c883c39366f837fbf809c3c4bd031183a2ff9452",
+  "sourceSha256": {
+    "Unity/Assets/02_Scripts/Firebase/CRUD/Quest.cs": "a684b6d34459ad7bc8ddb12993316a99ffa24fcb8393bc21fe5ccfc561c9df2f",
+    "Unity/Assets/02_Scripts/Firebase/CRUD/RoomObject.cs": "b69e0db3689e4b83332d751565efcae2a10ee1d5697f74ee8bac9c81ed6919a7",
+    "Functions/evaluation/ClientContractCheck.cs": "d4fdbe2ba72cfa339909ecbc33b4c03e71a8ebb5105eda024e8612116ce4de8f",
+    "Functions/evaluation/check_client_contract.ps1": "9bb9bf859de7c3992bd9401871dec6f05a27219ea485376901df603d1e222e6b"
+  },
+  "scope": "Production C# Quest/RoomObject parsing and round-trip only; no Unity UI, SDK network, SQLite or device"
+}

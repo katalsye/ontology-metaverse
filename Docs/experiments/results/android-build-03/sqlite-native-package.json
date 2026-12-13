@@ -1,0 +1,9 @@
+{
+  "package_version": "2.1.2",
+  "source_url": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.lib.e_sqlite3.android/2.1.2/sqlitepclraw.lib.e_sqlite3.android.2.1.2.nupkg",
+  "nupkg_sha256": "84b0340b8c767c6119d7279f1da811bbe0705a8cd487608836276fa42b06177d",
+  "upstream_aar_sha256": "bca66afc2fa1bd98b96247330d95af39965ad83938fc33ea8607948efe2c15bb",
+  "unity_aar_sha256": "dbb191acd1a7ad37cb7f746f495f376b70954689e74450645afe755f5801d823",
+  "native_libraries_unmodified": true,
+  "manifest_added": true
+}

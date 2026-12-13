@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="640" viewBox="0 0 1900 640" role="img" aria-labelledby="title desc">
+<title id="title">온톨로지 기반 페르소나 구성 과정</title>
+<desc id="desc">생활 데이터를 사용자별 지식 그래프로 통합하고 시간·수치 집계와 관계 추론을 통해 페르소나를 구성한다. 부족한 관계는 퀘스트로 질문하고 답변을 그래프에 반영하여 페르소나를 갱신한다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="40" y="40" width="430" height="230" fill="#F5F8FA" stroke="#315D83" stroke-width="2"/>
+<text x="255.0" y="94" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="38" font-weight="700" fill="#315D83" text-anchor="middle" dominant-baseline="central">지식 그래프 통합</text>
+<text x="255.0" y="159" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="34" font-weight="400" fill="#17212B" text-anchor="middle" dominant-baseline="central">기존 그래프 + 신규 트리플</text>
+<text x="255.0" y="208" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="34" font-weight="400" fill="#17212B" text-anchor="middle" dominant-baseline="central">사용자별 데이터 관계 관리</text>
+<rect x="510" y="40" width="430" height="230" fill="#F5F8FA" stroke="#315D83" stroke-width="2"/>
+<text x="725.0" y="94" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="38" font-weight="700" fill="#315D83" text-anchor="middle" dominant-baseline="central">특성 지표 산출</text>
+<text x="725.0" y="159" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="34" font-weight="400" fill="#17212B" text-anchor="middle" dominant-baseline="central">DuckDB 시간·수치 집계</text>
+<text x="725.0" y="208" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="34" font-weight="400" fill="#17212B" text-anchor="middle" dominant-baseline="central">집계 결과를 RDF로 반영</text>
+<rect x="980" y="40" width="430" height="230" fill="#F5F8FA" stroke="#315D83" stroke-width="2"/>
+<text x="1195.0" y="94" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="38" font-weight="700" fill="#315D83" text-anchor="middle" dominant-baseline="central">규칙 기반 특성 추론</text>
+<text x="1195.0" y="159" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="34" font-weight="400" fill="#17212B" text-anchor="middle" dominant-baseline="central">SPARQL 추론 규칙 적용</text>
+<text x="1195.0" y="208" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="34" font-weight="400" fill="#17212B" text-anchor="middle" dominant-baseline="central">데이터 관계·생활 패턴 해석</text>
+<rect x="1450" y="40" width="410" height="230" fill="#F5F8FA" stroke="#315D83" stroke-width="2"/>
+<text x="1655.0" y="94" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="38" font-weight="700" fill="#315D83" text-anchor="middle" dominant-baseline="central">페르소나 구성·갱신</text>
+<text x="1655.0" y="159" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="34" font-weight="400" fill="#17212B" text-anchor="middle" dominant-baseline="central">활동 성향·사회적 선호</text>
+<text x="1655.0" y="208" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="34" font-weight="400" fill="#17212B" text-anchor="middle" dominant-baseline="central">생활 리듬</text>
+<line x1="475" y1="155" x2="505" y2="155" stroke="#315D83" stroke-width="3"/>
+<polygon points="505,155 492,148 492,162" fill="#315D83"/>
+<line x1="945" y1="155" x2="975" y2="155" stroke="#315D83" stroke-width="3"/>
+<polygon points="975,155 962,148 962,162" fill="#315D83"/>
+<line x1="1415" y1="155" x2="1445" y2="155" stroke="#315D83" stroke-width="3"/>
+<polygon points="1445,155 1432,148 1432,162" fill="#315D83"/>
+<rect x="980" y="420" width="430" height="160" fill="#FCF8EF" stroke="#865F1B" stroke-width="2"/>
+<text x="1195" y="467" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="38" font-weight="700" fill="#865F1B" text-anchor="middle" dominant-baseline="central">정보 보완형 퀘스트</text>
+<text x="1195" y="529" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="36" font-weight="400" fill="#17212B" text-anchor="middle" dominant-baseline="central">누락된 맥락을 질문</text>
+<rect x="510" y="420" width="430" height="160" fill="#FCF8EF" stroke="#865F1B" stroke-width="2"/>
+<text x="725" y="467" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="38" font-weight="700" fill="#865F1B" text-anchor="middle" dominant-baseline="central">사용자 답변</text>
+<text x="725" y="529" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="36" font-weight="400" fill="#17212B" text-anchor="middle" dominant-baseline="central">질문한 정보 보완</text>
+<line x1="1195" y1="275" x2="1195" y2="415" stroke="#865F1B" stroke-width="3"/>
+<polygon points="1195,415 1188,402 1202,402" fill="#865F1B"/>
+<text x="1219" y="347" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="32" font-weight="400" fill="#865F1B" text-anchor="start" dominant-baseline="central">누락 관계 탐지</text>
+<line x1="975" y1="500" x2="945" y2="500" stroke="#865F1B" stroke-width="3"/>
+<polygon points="945,500 958,493 958,507" fill="#865F1B"/>
+<line x1="505" y1="500" x2="255" y2="500" stroke="#865F1B" stroke-width="3"/>
+<line x1="255" y1="500" x2="255" y2="275" stroke="#865F1B" stroke-width="3"/>
+<polygon points="255,275 248,288 262,288" fill="#865F1B"/>
+<text x="230" y="347" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="32" font-weight="400" fill="#865F1B" text-anchor="end" dominant-baseline="central">그래프 갱신</text>
+</svg>

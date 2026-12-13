@@ -1,0 +1,11 @@
+{
+  "result": "Succeeded",
+  "unity_exit_code": 0,
+  "build_errors": 0,
+  "apk_path": "Unity/Builds/paper-evaluation-04/MindRoom-paper.apk",
+  "apk_bytes": 240115871,
+  "apk_sha256": "957fb11e5a9b0f7b6220d2f7399b6f6701e4f17969bed3fe358a7d13c4427224",
+  "signature_verified": true,
+  "signing_sha1": "52:85:21:06:CC:32:B7:89:BE:3F:75:7B:D7:7A:A4:23:71:6E:08:60",
+  "sqlite_arm64_native_bytes": 1622952
+}

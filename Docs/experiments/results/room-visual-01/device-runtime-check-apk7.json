@@ -1,0 +1,29 @@
+{
+  "apk_variant": "paper-evaluation-07",
+  "apk_sha256": "c675d9e9f5287bfb6763c25de162a464c011ee7cdd33194491a87a3cb7b52b7a",
+  "installation": "Success",
+  "launch_ok": true,
+  "sqlite_verified": true,
+  "cup_active": true,
+  "frame_active": true,
+  "permission_denied_found": false,
+  "type_initialization_error_found": false,
+  "screenshot_saved": true,
+  "screenshot_private_path": "build/room-visual-verification-01/apk7-room-screen.png",
+  "pixel_visibility_verified": true,
+  "table_surface_placement_verified": true,
+  "scene_reentry_verified": true,
+  "completed_quest_items_visible": 2,
+  "physical_skin_variants_checked": 1,
+  "editor_skin_variants_checked": 3,
+  "fatal_exception_found": false,
+  "unity_null_reference_found": false,
+  "screenshot_public_paths": [
+    "apk7-room-display.png",
+    "apk7-room-reentry.png",
+    "apk7-desk-detail.png",
+    "apk7-quest-completed.png"
+  ],
+  "visual_observation": "Cup rests on desk body; frame on wall; two completed quest cards retained; both objects restored on room reentry. Uncustomized placement can change on scene reload.",
+  "scope": "Post-answer saved state and navigation checks; the four answer stages were previously executed in APK3."
+}

@@ -1,0 +1,17 @@
+{
+  "apk_variant": "paper-evaluation-05",
+  "apk_sha256": "ba3e3c5081b7c516aa2c46f7acc7725dff7768ce73161c661902858233923bf1",
+  "installation": "Success",
+  "launch_ok": true,
+  "sqlite_verified": true,
+  "cup_active": true,
+  "frame_active": true,
+  "permission_denied_found": false,
+  "type_initialization_error_found": false,
+  "screenshot_saved": true,
+  "screenshot_private_path": "build/room-visual-verification-01/apk5-room-screen.png",
+  "pixel_visibility_verified": true,
+  "table_surface_placement_verified": false,
+  "visual_observation": "Cup and frame visible; rendered replacement desk differs from hidden original geometry, so cup still appears above the surface",
+  "screenshot_public_path": "Docs/experiments/results/room-visual-01/apk5-before-skin-fix.png"
+}

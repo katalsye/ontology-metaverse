@@ -1,0 +1,10 @@
+{
+  "apk_variant": "paper-evaluation-03",
+  "second_answer_entered_by_user": true,
+  "sqlite_connection_previously_verified_on_device": true,
+  "one_triple_sync_completion_entries_observed": 2,
+  "two_completed_questions_visually_verified": true,
+  "completed_tab_screen": "second-answer-screen.png",
+  "rdf_values_verified": "stage-4.json",
+  "raw_log_location": "Git-ignored build/device-evaluation-20261019-01/device-second-answer.log"
+}

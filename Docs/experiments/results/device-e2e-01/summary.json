@@ -1,0 +1,41 @@
+{
+  "date_kst": "2026-10-19",
+  "scope": "One synthetic scenario, one test account, one physical SM-S901N; not a user study",
+  "cloud_function_updated": true,
+  "baseline_empty_verified": true,
+  "synthetic_seed_triples": 18,
+  "stages_total": 4,
+  "stages_passed": 4,
+  "stage_1": "Live cloud inference produced 2 distinct-target pending questions, 1 coffee_cup on desk, stored RDF, and drained temporary input",
+  "android_sqlite_fix_runtime_verified": true,
+  "gemma_extraction_evaluated": false,
+  "sensor_collection_evaluated": false,
+  "stage_2": "Actual Android UI answer 친구랑 uploaded through SQLite/TempTripleSync; only the answered target completed; actual RDF verified; completion tab screenshot captured",
+  "stage_3": "Exact first answer replay processed by new live inference; question and room documents unchanged; downloaded RDF graph isomorphic to stage 2",
+  "stage_4": "Actual Android UI answer 가족이랑 completed the remaining target; both RDF companion values correct; two completed questions visible on device",
+  "room_object_visible_on_device_verified": false,
+  "known_permission_errors": [
+    "room_shop_items read",
+    "room_skins read"
+  ],
+  "final_questions": 2,
+  "final_completed_questions": 2,
+  "final_coffee_cups": 1,
+  "final_room_objects": 2,
+  "final_additional_object": "photo_frame_friends on wall from persona_social; matches pre-upload offline record",
+  "final_graph_triples": 53,
+  "answer_completion_visible_on_device_verified": true,
+  "verification_tool_correction": "Initial total-object-count assumption corrected against unchanged pre-upload offline stage 4 record; all original stage data retained and rechecked",
+  "source_sha256": {
+    "Functions/ontology_engine.py": "8623afd35ba9900c459b5a0d5470951b22329e75cca8506b41036420e9bc846b",
+    "Functions/triple_validator.py": "aed3a983e7a506f18cb92693f58be32b8a74f9aad779a198ae108ca043111aa7",
+    "Functions/triggers.py": "fda45b1cad1a791d87847484a2fb08d7ab51ee85760990a02abb5ab1e818b093",
+    "Functions/ontology/rules/inference_rules.sparql": "d29a633153a1012336a16d70afdccc92a87fd03fadab1e5af25be954715d84ea"
+  },
+  "raw_rdf_sha256": {
+    "stage-1.ttl": "2ecb5969474b06eefb7ed769a50a4748311c553096c4d565adaef0c5dc8630d8",
+    "stage-2.ttl": "4f4028115332a6fe7b1c8d6bf36dd25aef3144b5e5b1d37a663ff66fde2fb0ec",
+    "stage-3.ttl": "4f4028115332a6fe7b1c8d6bf36dd25aef3144b5e5b1d37a663ff66fde2fb0ec",
+    "stage-4.ttl": "f8f5fd3c590c6c82f0671303e6a3329ee7e70dfffd1d7ab86a1f7affea119ce0"
+  }
+}

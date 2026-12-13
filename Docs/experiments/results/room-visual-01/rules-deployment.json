@@ -1,0 +1,17 @@
+{
+  "before_ruleset": "projects/ontology-metaverse/rulesets/0a506d53-e9a1-432d-b658-1eb74d914f63",
+  "after_ruleset": "projects/ontology-metaverse/rulesets/492fd574-662b-4cdd-bd74-269b14afb948",
+  "before_sha256": "c30f608e41882df777c3bca5b823bf5bd9ae47e58f0d0416da3f925f5f949097",
+  "after_sha256": "f746a1124c5a6a71d83ef03b7bb203de9b51c6d4d2d2dc3505e0419d8b612ee0",
+  "candidate_sha256": "f746a1124c5a6a71d83ef03b7bb203de9b51c6d4d2d2dc3505e0419d8b612ee0",
+  "verified": true,
+  "changed_paths": [
+    "room_skins/{uid}",
+    "room_shop_items/{uid}",
+    "room_custom_positions/{uid}"
+  ],
+  "policy": "Owner-only reads and writes; existing rules preserved",
+  "emulator_checks": "53/53",
+  "cloud_functions_updated": false,
+  "billing_changed": false
+}

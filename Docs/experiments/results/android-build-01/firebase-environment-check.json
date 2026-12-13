@@ -1,0 +1,15 @@
+{
+  "observed_date_kst": "2026-10-19",
+  "project_id": "ontology-metaverse",
+  "source": "Firebase Console visible UI",
+  "displayed_plan": "Blaze",
+  "billing_settings_modified": false,
+  "listed_function": "on_new_triple_written",
+  "generation": "v2",
+  "region": "asia-northeast3",
+  "runtime": "python311",
+  "displayed_deploy_time": "26. 6. 10. 오후 9:17",
+  "code_revision_verified": false,
+  "function_invoked_by_this_check": false,
+  "redeployed_by_this_check": false
+}

@@ -1,0 +1,225 @@
+................................................................F....... [ 60%]
+................................................                         [100%]
+================================== FAILURES ===================================
+__________________________ test_blank_node_detection __________________________
+Functions\test_rules.py:804: in test_blank_node_detection
+    assert removed_e1 >= 1, f"E1: deduplicate_quests 제거 수 {removed_e1} (기대 >= 1)"
+E   AssertionError: E1: deduplicate_quests 제거 수 0 (기대 >= 1)
+E   assert 0 >= 1
+---------------------------- Captured stdout call -----------------------------
+
+[Test 6] 빈 노드 감지 (missing_companion / emotion / purpose / music_mood / sleep_cause / event_review)
+  [[92mPASS[0m] companion 없는 위치 → '오늘 스타벅스 누구랑 갔어?' 퀘스트
+  [[92mPASS[0m] → '오늘 스타벅스 누구랑 갔어?' 퀘스트 rewardAmount=30
+  [[92mPASS[0m] companion 있음 → 미생성 (반례)
+  [[92mPASS[0m] 같은 장소 5회 중 2회만 companion → 3개 퀘스트 생성  ↳ 실제 3개
+  [[92mPASS[0m] placeName 특수문자 포함 → CONCAT 안전 처리
+  [[92mPASS[0m] placeName 이모지 포함 → 퀘스트 생성
+  [[92mPASS[0m] companion 빈 문자열 존재 → 퀘스트 미생성 (EXISTS 로직)
+  [[92mPASS[0m] emotion 없는 Activity → '오늘 독서 어떤 기분이었어?' 퀘스트
+  [[92mPASS[0m] → '오늘 독서 어떤 기분이었어?' 퀘스트 rewardAmount=30
+  [[92mPASS[0m] emotion 있음 → 미생성 (반례)
+  [[92mPASS[0m] 같은 activityType 3회 중 1회만 emotion → GROUP BY로 퀘스트 1개  ↳ 실제 1개
+  [[92mPASS[0m] activityType 줄바꿈 포함 → CONCAT 안전 처리
+  [[92mPASS[0m] 3개 activityType → 3개 퀘스트 생성
+  [[92mPASS[0m] 3회 방문 + purpose 없음 → '도서관에 자주 가는 이유가 있어?' 퀘스트
+  [[92mPASS[0m] → '도서관에 자주 가는 이유가 있어?' 퀘스트 rewardAmount=30
+  [[92mPASS[0m] 5회 방문 중 2회 purpose 없음 → 퀘스트 생성 (EXISTS 로직)
+  [[92mPASS[0m] 정확히 3회 방문 → 퀘스트 생성 (경계 테스트)
+  [[92mPASS[0m] 2회만 방문 → 퀘스트 미생성 (반례)
+  [[92mPASS[0m] 3회 방문 모두 purpose 있음 → 퀘스트 미생성 (반례)
+  [[92mPASS[0m] mood 없는 MusicListening → '요즘 재즈 음악 자주 듣네...' 퀘스트
+  [[92mPASS[0m] → 음악 퀘스트 rewardAmount=30
+  [[92mPASS[0m] 같은 장르 4회 중 2회만 mood → GROUP BY로 퀘스트 1개  ↳ 실제 1개
+  [[92mPASS[0m] 3개 장르 각각 mood 없음 → 3개 퀘스트 생성
+  [[92mPASS[0m] 수면질 50 + cause 없음 → 수면원인 퀘스트 생성
+  [[92mPASS[0m] → 수면원인 퀘스트 rewardAmount=30
+  [[92mPASS[0m] 동일 퀘스트 중복 생성 방지 (1개 유지)  ↳ 실제 1개
+  [[91mFAIL[0m] 여러 저품질 수면(50, 55) → 중복 Quest 제거 후 정확히 1개  ↳ 실제 2개 (deduplicate_quests 적용)
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\compat.py:285
+  C:\ontology-metaverse\.venv\Lib\site-packages\_pytest\compat.py:285: UserWarning: Code: _pytestfixturefunction is not defined in namespace XSD
+    return getattr(object, name, default)
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:162: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    IRIREF.setParseAction(lambda x: rdflib.URIRef(x[0]))
+
+Functions/test_ontology_engine.py: 206 warnings
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parserutils.py:133: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+    self.setName(name)
+
+Functions/test_ontology_engine.py: 206 warnings
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parserutils.py:134: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+    self.addParseAction(self.postParse2)
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:201: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    PNAME_NS = Optional(Param("prefix", PN_PREFIX)) + Suppress(":").leaveWhitespace()
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:234: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    PNAME_LN = PNAME_NS + Param("localname", PN_LOCAL.leaveWhitespace())
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:241: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    BLANK_NODE_LABEL.setParseAction(lambda x: rdflib.BNode(x[0][2:]))
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:262: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    INTEGER.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.integer))
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:270: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    DECIMAL.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.decimal))
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:275: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    DOUBLE.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.double))
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:279: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    INTEGER_POSITIVE = Suppress("+") + INTEGER.copy().leaveWhitespace()
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:280: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    INTEGER_POSITIVE.setParseAction(
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:285: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    DECIMAL_POSITIVE = Suppress("+") + DECIMAL.copy().leaveWhitespace()
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:288: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    DOUBLE_POSITIVE = Suppress("+") + DOUBLE.copy().leaveWhitespace()
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:291: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    INTEGER_NEGATIVE = Suppress("-") + INTEGER.copy().leaveWhitespace()
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:292: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    INTEGER_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:295: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    DECIMAL_NEGATIVE = Suppress("-") + DECIMAL.copy().leaveWhitespace()
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:296: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    DECIMAL_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:299: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    DOUBLE_NEGATIVE = Suppress("-") + DOUBLE.copy().leaveWhitespace()
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:300: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    DOUBLE_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:310: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    STRING_LITERAL_LONG1.setParseAction(
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:318: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    STRING_LITERAL_LONG2.setParseAction(
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:327: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    STRING_LITERAL1.setParseAction(
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:336: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    STRING_LITERAL2.setParseAction(
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:342: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    NIL.setParseAction(lambda x: rdflib.RDF.nil)
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:349: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    ANON.setParseAction(lambda x: rdflib.BNode())
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:353: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    A.setParseAction(lambda x: rdflib.RDF.type)
+
+Functions/test_ontology_engine.py: 126 warnings
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parserutils.py:247: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+    self.setName(name)
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:369: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    Var.setParseAction(lambda x: rdflib.term.Variable(x[0]))
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:386: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    Param("lang", LANGTAG.leaveWhitespace())
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:387: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    | Literal("^^").leaveWhitespace() + Param("datatype", iri).leaveWhitespace()
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:406: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    BooleanLiteral = Keyword("true").setParseAction(lambda: rdflib.Literal(True)) | Keyword(
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:408: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    ).setParseAction(lambda: rdflib.Literal(False))
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:494: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    Param("part", PathPrimary) + Optional(Param("mod", PathMod.leaveWhitespace())),
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:534: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    Collection.setParseAction(expandCollection)
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:538: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    CollectionPath.setParseAction(expandCollection)
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:565: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    BlankNodePropertyList.setParseAction(expandBNodeTriples)
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:571: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    BlankNodePropertyListPath.setParseAction(expandBNodeTriples)
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:581: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    TriplesSameSubject.setParseAction(expandTriples)
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:621: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    TriplesSameSubjectPath.setParseAction(expandTriples)
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:646: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    ExpressionList = NIL | Group(Suppress("(") + delimitedList(Expression) + Suppress(")"))
+
+Functions/test_ontology_engine.py::TestOntologyPipeline::test_scenario_10_music_mood_routine
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:1007: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    + delimitedList(ParamList("expr", Expression))
+
+Functions/test_ontology_engine.py: 34 warnings
+Functions/test_quest_persistence.py: 3 warnings
+Functions/test_rules.py: 214 warnings
+  C:\ontology-metaverse\.venv\Lib\site-packages\rdflib\plugins\sparql\parser.py:1542: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return Query.parseString(q, parseAll=True)
+
+Functions/test_ontology_engine.py: 34 warnings
+Functions/test_quest_persistence.py: 3 warnings
+Functions/test_rules.py: 214 warnings
+  C:\ontology-metaverse\.venv\Lib\site-packages\pyparsing\util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+    return fn(self, *args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\ontology-metaverse\Docs\experiments\results\fix-checks-01\pytest.xml -
+=========================== short test summary info ===========================
+FAILED Functions/test_rules.py::test_blank_node_detection - AssertionError: E...
+1 failed, 119 passed, 1080 warnings in 25.91s

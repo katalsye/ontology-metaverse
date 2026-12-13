@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "uploaded": false,
+  "discovery": {
+    "requiredAPIs": [],
+    "endpoints": {
+      "on_new_triple_written": {
+        "platform": "gcfv2",
+        "region": [
+          "asia-northeast3"
+        ],
+        "project": "ontology-metaverse",
+        "runtime": "python311",
+        "entryPoint": "on_new_triple_written",
+        "eventTrigger": {
+          "eventType": "google.cloud.firestore.document.v1.written",
+          "retry": false,
+          "eventFilterPathPatterns": {
+            "document": "temp_triples/{uid}/items/{itemId}"
+          },
+          "eventFilters": {
+            "database": "(default)",
+            "namespace": "(default)"
+          }
+        },
+        "serviceAccount": null,
+        "availableMemoryMb": 256,
+        "cpu": "gcf_gen1",
+        "maxInstances": 10,
+        "minInstances": 0,
+        "concurrency": 1,
+        "timeoutSeconds": 60,
+        "labels": {},
+        "ingressSettings": null,
+        "secretEnvironmentVariables": []
+      }
+    },
+    "params": []
+  }
+}

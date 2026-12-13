@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "stages": 105,
+  "quests": 144,
+  "objects": 96,
+  "expectedChecks": 123,
+  "failures": [],
+  "input": "C:\\ontology-metaverse\\Docs\\experiments\\results\\fixed-02\\runs.json",
+  "inputSha256": "b92864bf8c972e33fced67e9c883c39366f837fbf809c3c4bd031183a2ff9452",
+  "sourceSha256": {
+    "Unity/Assets/02_Scripts/Firebase/CRUD/Quest.cs": "a684b6d34459ad7bc8ddb12993316a99ffa24fcb8393bc21fe5ccfc561c9df2f",
+    "Unity/Assets/02_Scripts/Firebase/CRUD/RoomObject.cs": "b69e0db3689e4b83332d751565efcae2a10ee1d5697f74ee8bac9c81ed6919a7",
+    "Functions/evaluation/ClientContractCheck.cs": "4902167aec88da6c956632a05cf4bfcac72b494ca1b6b83123a97781b4a28ab8",
+    "Functions/evaluation/check_client_contract.ps1": "cc0d6db166711a038b9286fe6cd0a3712e6114ff0a01667be27335eceaf14cbe"
+  },
+  "scope": "Production C# Quest/RoomObject parsing and round-trip only; no Unity UI, SDK network, SQLite or device"
+}

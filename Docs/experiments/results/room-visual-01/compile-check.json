@@ -1,0 +1,20 @@
+{
+  "scope": "C# compilation only; no Unity Editor execution, scene rendering, APK build or device test",
+  "checks": [
+    {
+      "name": "runtime-editor",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "runtime-android-paper",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "tests-editor",
+      "exit_code": 0,
+      "passed": true
+    }
+  ]
+}

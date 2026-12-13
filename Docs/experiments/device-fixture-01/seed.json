@@ -1,0 +1,131 @@
+{
+  "uid": "TEST_UID",
+  "run_id": "paper-device-01",
+  "triples": [
+    {
+      "subject": "http://7team.dev/ontology#user_TEST_UID",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "object": "http://7team.dev/ontology#User"
+    },
+    {
+      "subject": "http://7team.dev/ontology#user_TEST_UID",
+      "predicate": "http://7team.dev/ontology#uid",
+      "object": "TEST_UID",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "subject": "http://7team.dev/ontology#user_TEST_UID",
+      "predicate": "http://7team.dev/ontology#hasLocation",
+      "object": "http://7team.dev/ontology#paper-device-01_location_0"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "object": "http://7team.dev/ontology#Location"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+      "predicate": "http://7team.dev/ontology#placeName",
+      "object": "논문테스트카페",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+      "predicate": "http://7team.dev/ontology#purpose",
+      "object": "휴식",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+      "predicate": "http://7team.dev/ontology#placeType",
+      "object": "cafe",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "subject": "http://7team.dev/ontology#user_TEST_UID",
+      "predicate": "http://7team.dev/ontology#hasLocation",
+      "object": "http://7team.dev/ontology#paper-device-01_location_1"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_1",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "object": "http://7team.dev/ontology#Location"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_1",
+      "predicate": "http://7team.dev/ontology#placeName",
+      "object": "논문테스트카페",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_1",
+      "predicate": "http://7team.dev/ontology#purpose",
+      "object": "휴식",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_1",
+      "predicate": "http://7team.dev/ontology#placeType",
+      "object": "cafe",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "subject": "http://7team.dev/ontology#user_TEST_UID",
+      "predicate": "http://7team.dev/ontology#hasLocation",
+      "object": "http://7team.dev/ontology#paper-device-01_location_2"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_2",
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "object": "http://7team.dev/ontology#Location"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_2",
+      "predicate": "http://7team.dev/ontology#placeName",
+      "object": "논문테스트다른카페",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_2",
+      "predicate": "http://7team.dev/ontology#purpose",
+      "object": "휴식",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_2",
+      "predicate": "http://7team.dev/ontology#placeType",
+      "object": "cafe",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "subject": "http://7team.dev/ontology#paper-device-01_location_2",
+      "predicate": "http://7team.dev/ontology#companion",
+      "object": "친구",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+    }
+  ],
+  "scope": "synthetic triples; no sensor or Gemma extraction; upload only seed to test account",
+  "targets": [
+    "http://7team.dev/ontology#paper-device-01_location_0",
+    "http://7team.dev/ontology#paper-device-01_location_1"
+  ],
+  "answer_reference_only": [
+    [
+      {
+        "subject": "http://7team.dev/ontology#paper-device-01_location_0",
+        "predicate": "http://7team.dev/ontology#companion",
+        "object": "친구랑",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "subject": "http://7team.dev/ontology#paper-device-01_location_1",
+        "predicate": "http://7team.dev/ontology#companion",
+        "object": "가족이랑",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ]
+  ],
+  "expected": "coffee_cup on desk; two pending questions; answer each via app"
+}

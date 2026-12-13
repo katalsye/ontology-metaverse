@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Failed(Child)" total="8" passed="6" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-19 05:21:18Z" end-time="2026-10-19 05:21:23Z" duration="5.2852962">
+  <test-suite type="TestSuite" id="1000" name="마인드룸" fullname="마인드룸" runstate="Runnable" testcasecount="198" result="Failed" site="Child" start-time="2026-10-19 05:21:18Z" end-time="2026-10-19 05:21:23Z" duration="5.285296" total="8" passed="6" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1232" name="Assembly-CSharp-Editor.dll" fullname="C:/ontology-metaverse/Unity/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="198" result="Failed" site="Child" start-time="2026-10-19 05:21:18Z" end-time="2026-10-19 05:21:23Z" duration="5.263008" total="8" passed="6" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21264" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1233" name="OntologyMetaverse" fullname="OntologyMetaverse" runstate="Runnable" testcasecount="198" result="Failed" site="Child" start-time="2026-10-19 05:21:18Z" end-time="2026-10-19 05:21:23Z" duration="5.253885" total="8" passed="6" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1234" name="Tests" fullname="OntologyMetaverse.Tests" runstate="Runnable" testcasecount="198" result="Failed" site="Child" start-time="2026-10-19 05:21:18Z" end-time="2026-10-19 05:21:23Z" duration="5.246953" total="8" passed="6" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1235" name="Editor" fullname="OntologyMetaverse.Tests.Editor" runstate="Runnable" testcasecount="198" result="Failed" site="Child" start-time="2026-10-19 05:21:18Z" end-time="2026-10-19 05:21:23Z" duration="5.239729" total="8" passed="6" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1164" name="RoomVisualizationTests" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-10-19 05:21:18Z" end-time="2026-10-19 05:21:23Z" duration="5.229154" total="8" passed="6" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1172" name="ActualRoomScene_HasConnectedRendererAndRenderableCupAndFrame" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.ActualRoomScene_HasConnectedRendererAndRenderableCupAndFrame" methodname="ActualRoomScene_HasConnectedRendererAndRenderableCupAndFrame" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="558989048" result="Failed" start-time="2026-10-19 05:21:18Z" end-time="2026-10-19 05:21:20Z" duration="1.899271" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Cup must rest on the desk, not merely be active
+  Expected: 39.2012253f +/- 0.0199999996f
+  But was:  19.9015961f
+]]></message>
+                  <stack-trace><![CDATA[at OntologyMetaverse.Tests.Editor.RoomVisualizationTests.ActualRoomScene_HasConnectedRendererAndRenderableCupAndFrame () [0x0020b] in C:\ontology-metaverse\Unity\Assets\Tests\Editor\RoomVisualizationTests.cs:189
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1168" name="CustomPositionArrivingAfterSnapshot_UsesStableObjectId" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.CustomPositionArrivingAfterSnapshot_UsesStableObjectId" methodname="CustomPositionArrivingAfterSnapshot_UsesStableObjectId" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="733537333" result="Passed" start-time="2026-10-19 05:21:20Z" end-time="2026-10-19 05:21:20Z" duration="0.427221" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1165" name="InitialSnapshot_RestoresBothObjectsWithoutNewItemNotification" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.InitialSnapshot_RestoresBothObjectsWithoutNewItemNotification" methodname="InitialSnapshot_RestoresBothObjectsWithoutNewItemNotification" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="256972738" result="Passed" start-time="2026-10-19 05:21:20Z" end-time="2026-10-19 05:21:21Z" duration="0.414105" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1169" name="Matching_PrefersExactNameAndDoesNotEnableDuplicateTemplate" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.Matching_PrefersExactNameAndDoesNotEnableDuplicateTemplate" methodname="Matching_PrefersExactNameAndDoesNotEnableDuplicateTemplate" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="66523105" result="Passed" start-time="2026-10-19 05:21:21Z" end-time="2026-10-19 05:21:21Z" duration="0.453985" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1167" name="RemovedObjects_AreHiddenAndCanBeRestored" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.RemovedObjects_AreHiddenAndCanBeRestored" methodname="RemovedObjects_AreHiddenAndCanBeRestored" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="1094190710" result="Passed" start-time="2026-10-19 05:21:21Z" end-time="2026-10-19 05:21:22Z" duration="0.448499" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1166" name="RepeatedSnapshot_PreservesPositionAndDoesNotDuplicateItems" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.RepeatedSnapshot_PreservesPositionAndDoesNotDuplicateItems" methodname="RepeatedSnapshot_PreservesPositionAndDoesNotDuplicateItems" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="893077722" result="Passed" start-time="2026-10-19 05:21:22Z" end-time="2026-10-19 05:21:22Z" duration="0.516447" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1170" name="Snapshot_DoesNotChangeObjectsInAnotherLoadedScene" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.Snapshot_DoesNotChangeObjectsInAnotherLoadedScene" methodname="Snapshot_DoesNotChangeObjectsInAnotherLoadedScene" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="1714149634" result="Passed" start-time="2026-10-19 05:21:22Z" end-time="2026-10-19 05:21:23Z" duration="0.480114" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1171" name="TablePlacement_AlignsMeshBottomWithSurfaceDespiteOffsetPivot" fullname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests.TablePlacement_AlignsMeshBottomWithSurfaceDespiteOffsetPivot" methodname="TablePlacement_AlignsMeshBottomWithSurfaceDespiteOffsetPivot" classname="OntologyMetaverse.Tests.Editor.RoomVisualizationTests" runstate="Runnable" seed="1918382560" result="Failed" start-time="2026-10-19 05:21:23Z" end-time="2026-10-19 05:21:23Z" duration="0.559090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 5.0f +/- 0.0199999996f
+  But was:  41.0f
+]]></message>
+                  <stack-trace><![CDATA[at OntologyMetaverse.Tests.Editor.RoomVisualizationTests.TablePlacement_AlignsMeshBottomWithSurfaceDespiteOffsetPivot () [0x0010e] in C:\ontology-metaverse\Unity\Assets\Tests\Editor\RoomVisualizationTests.cs:160
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Saving results to: C:/Users/User/AppData/LocalLow/ontology/마인드룸\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

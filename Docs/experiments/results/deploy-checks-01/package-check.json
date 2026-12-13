@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "cli_version": "15.34.0",
+  "uploaded": false,
+  "archive_bytes": 51995,
+  "entries": [
+    ".gitignore",
+    "fcm_sender.py",
+    "functions.gitkeep",
+    "main.py",
+    "ontology/core.ttl",
+    "ontology/rules/inference_rules.sparql",
+    "ontology_engine.py",
+    "requirements.txt",
+    "triggers.py",
+    "triple_validator.py",
+    "validate_ontology.py"
+  ]
+}
